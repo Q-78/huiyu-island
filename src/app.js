@@ -2,7 +2,9 @@
 'use strict'
 const E=Isle,{people:P,families:F,locations,sites:S,chronicles}=IsleData
 const $=id=>document.getElementById(id)
-const reader=$('reader'),dialog=$('dialog'),server=location.protocol.startsWith('http')
+const reader=$('reader'),dialog=$('dialog')
+// 只有本机版由 Node 提供 API。公开观察页和独立文件使用同一套确定性规则。
+const server=location.origin==='http://127.0.0.1:41726'
 const daysCache=new Map()
 let w,tab='live',stack=[],sub='life',listMode='所有',query='',journalFilter='全部',featured=null,eventsFilter='全部',historyTab='today',alertTimer,connected=false,latest=null,updating=false
 let favourites=[]

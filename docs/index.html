@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1d2b">
+<title>洄屿 · 岛屿观察志</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--base:#0c1b29;--ink:#f0efe8;--muted:#9cabb9;--dim:#8299aa;--gold:#f4d299;--aqua:#97dacf;--line:#ffffff19;--hover:#ffffff0c;--serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;--header:74px;--gutter:25px}
+*{box-sizing:border-box}
+html,body{height:100%;width:100%;margin:0;background:var(--base);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;letter-spacing:.02em}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit;appearance:none;background:none;border:0;padding:0}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:color .16s,background-color .16s,border-color .16s}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}button:active{transform:scale(.985)}
+[hidden]{display:none!important}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.4}
+h2{font-size:24px;letter-spacing:.06em}h3{font-size:19px;letter-spacing:.06em}
+small,.hint{font-size:12px;color:var(--muted)}
+svg,.avatar{flex-shrink:0}
+#mast{height:var(--header);display:flex;align-items:center;justify-content:space-between;padding:0 27px;position:relative;background:#0b1a28;border-bottom:1px solid #97b7d327;z-index:2;gap:14px}
+#brand,.tools,.skybox,#live,#climate,.circle,.briefline,.population,.population span,.eyebrow,.jump,.traits,.chips,.personLead,.backrow,.section,.focusHeader,.calendar,.house,.resident,.tools{display:flex;align-items:center}
+#brand{gap:12px;flex-shrink:0}
+#brand img{width:45px;height:45px}
+#brand h1{color:#fbe4bf;font-size:28px;letter-spacing:.14em}
+#brand span{border-left:1px solid #51606c;padding-left:18px;color:#b5c2c9;font-family:var(--serif);font-size:15px;letter-spacing:.18em}
+.skybox{position:absolute;left:50%;transform:translateX(-50%);gap:17px;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.skybox i{height:14px;width:1px;background:#ffffff42}
+#today,#climate{color:#ccd6dc}
+#climate{gap:8px}#climate svg{color:var(--gold)}
+#clock{font-size:23px;font-weight:500;letter-spacing:.035em}#clock small{font-size:18px;color:#b9c7d2}
+#live{color:var(--aqua);letter-spacing:.09em;gap:7px;font-size:12px}
+.led{background:#82e7bf;box-shadow:0 0 10px #83ebc56e;width:6px;height:6px;border-radius:50%;display:inline-block}
+.tools{gap:10px}
+.circle{height:36px;width:36px;flex-shrink:0;border-radius:50%;color:#ccd7df}
+.circle:hover,.heart.saved,.link:hover,#tabs button:hover,.inspect:hover{color:var(--gold)}
+.tools .circle:hover,.circle:hover{background:var(--hover)}
+main{height:calc(100% - var(--header));display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,26vw,420px)}
+#scene{position:relative;user-select:none;isolation:isolate;background:#073269;overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none}
+#scene:active{cursor:grabbing}
+#map,#seabed,#motion,.shade,#pins,#map img{position:absolute;inset:0;pointer-events:none}
+#seabed{background-position:50% 0}
+#map{width:1536px;height:1024px;transform-origin:0 0}
+#map img{display:block;width:100%;height:100%;object-fit:fill;user-select:none}
+#day{opacity:0;transition:opacity 1s}
+#motion{width:100%;height:100%}
+.shade{background:radial-gradient(ellipse 77% 82% at 50% 45%,transparent 49%,#03102327 72%,#030e2188 100%),linear-gradient(180deg,#06193226,transparent 13%,transparent 80%,#0315228c)}
+.rosette{position:absolute;top:21px;left:24px;width:58px;color:#f7e9c5;text-align:center;filter:drop-shadow(0 1px 3px #072247);opacity:.94;pointer-events:none}
+.rosette span{font:500 13px Georgia,serif;letter-spacing:.04em}.rosette svg{display:block;stroke-width:1;stroke:currentColor;width:100%}
+#pins .mapTag{position:absolute;translate:-50% -100%;white-space:nowrap;background:rgba(10,28,42,.92);border:1px solid #f5deb86e;color:#fff7e5;font-size:13px;font-weight:500;height:32px;letter-spacing:.06em;padding:0 11px;border-radius:17px;box-shadow:0 3px 11px #0005;pointer-events:auto;margin-top:-17px;backdrop-filter:blur(7px)}
+.mapTag:before,.mapTag:after{content:"";position:absolute;left:50%;bottom:-16px;background:#ffe7b1}
+.mapTag:before{height:15px;width:1px}
+.mapTag:after{width:6px;height:6px;border-radius:50%;transform:translate(-44%,50%);box-shadow:0 0 0 3px #30250d80,0 0 8px #ffe49c}
+.mapTag svg{color:var(--gold)}
+#pins .mapTag.dwelling{font-size:11px;opacity:.87;letter-spacing:0;height:26px;padding:0 7px}
+#pins .mapTag.active,#pins .mapTag:hover{background:#f2d5a2;color:#182637;border-color:#f9e2ba;z-index:2;opacity:1}
+.mapTag.active svg,.mapTag:hover svg{color:inherit}
+#pins .tracking:after{width:10px;height:10px;box-shadow:0 0 0 4px #29344196,0 0 0 10px #ffdb9159,0 0 20px #fbd080}
+.mapTools,#tides,#follow{position:absolute;bottom:23px}
+.mapTools{right:22px;display:grid;gap:9px}
+.mapTools>*,#tides,#follow{border-radius:12px;background:#091c2cdb;backdrop-filter:blur(12px);border:1px solid #cdeeff3d;box-shadow:0 3px 12px #03132526}
+.mapTools div{display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.mapTools button{width:40px;height:40px;display:flex;color:#f5ede1}
+.mapTools button:hover,#follow:hover{background-color:#29435a}
+.mapTools button[aria-pressed=true]{color:var(--gold)}
+#minus{border-top:1px solid #d8eeff40}
+#tides{left:24px;padding:11px 14px 7px;pointer-events:none;border-color:#ffffff29}
+#tides>div{font-size:13px;color:#d1edee;display:flex;gap:7px;align-items:center}
+#tides b{font-weight:500;margin-left:auto;letter-spacing:.06em;font-family:Georgia,serif;font-size:16px;color:var(--ink)}
+#tides>svg{display:block}
+#follow{left:50%;translate:-50% 0;z-index:1;padding:9px 15px;color:var(--gold);border-radius:40px}
+#panel{display:flex;flex-direction:column;background:linear-gradient(145deg,#102333,var(--base) 65%);min-height:0;border-left:1px solid var(--line);box-shadow:-10px 0 36px #01152c1c;z-index:1}
+#tabs{display:flex;height:60px;flex-shrink:0;border-bottom:1px solid var(--line);padding:0 12px}
+#tabs button{flex:1;color:#adbeca;position:relative;gap:8px;font-size:15px;letter-spacing:.08em}
+#tabs button.selected{color:var(--gold);font-weight:600}
+#tabs button.selected:after{position:absolute;content:"";left:17%;right:17%;height:2px;background:var(--gold);bottom:-1px}
+#reader{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#314654 transparent;overscroll-behavior:contain}
+.pad{padding:0 var(--gutter) 32px}
+.population{padding:17px 0;gap:17px;justify-content:space-between;border-bottom:1px solid var(--line);font-size:13px}
+.population .link{font-size:13px;color:#dfebf1;gap:5px}
+.population b{font-size:18px;font-weight:500}
+.population span{gap:7px;white-space:nowrap;color:#bdcdd4}
+.population span svg{color:#adbed9}
+.eyebrow,.link{color:var(--gold);font-size:13px;gap:7px;letter-spacing:.05em}
+.link{color:#aabcca}
+.focusHeader{justify-content:space-between;margin:20px 0 10px}
+.hero{border:1px solid #a5b9c52f;border-radius:15px;padding:17px 17px 15px;background:radial-gradient(ellipse at 20% -15%,#294958 0,transparent 75%),linear-gradient(140deg,#203848,#192d3d);position:relative;overflow:hidden}
+.personLead{gap:13px}
+.personLead h2{margin-bottom:4px;font-size:22px}
+.personLead .heart{margin-left:auto;align-self:flex-start}
+.personLead small{font-size:13px;color:#bdcbd3}
+.avatar{display:inline-block;position:relative;background-color:#294450;background-size:500% 500%;border-radius:50%;box-shadow:inset 0 0 0 1px #fff3}
+.personLead .avatar{box-shadow:0 0 0 2px #192e3e,0 0 0 3px #d9be88a3}
+.reslink{text-align:left;gap:14px;flex:1;min-width:0;justify-content:flex-start}
+.heart{height:31px;width:31px;color:#b2c2d0}
+.inspect{display:block;text-align:left;padding-top:14px;width:100%}
+.briefline{gap:9px;font-size:12px;color:#b2c3cf}
+.briefline span{display:inline-flex;gap:4px;align-items:center;color:var(--aqua)}
+.briefline i{width:2px;height:2px;border-radius:50%;background:#abbeca}
+.doing{margin-top:5px;display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.doing svg,.resident>svg,.house>svg{color:#a6b9c8}
+.section{justify-content:space-between;margin:23px 0 13px}
+select{background:var(--hover) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23bed3df'/%3E%3C/svg%3E") no-repeat right 10px center;color:#cfdae3;border:1px solid var(--line);padding:5px 27px 5px 12px;font-size:12px;border-radius:17px}
+option{background:#122336}
+.timeline{padding:3px 0 4px}
+.entry{display:grid;grid-template-columns:42px 9px 1fr;justify-content:start;gap:11px;width:100%;align-items:start;text-align:left;position:relative;padding:6px 0 14px;color:#dae3e7;--tone:#8ecfc9}
+.entry.dialogue{--tone:var(--gold)}
+.entry.works{--tone:#d7aa86}
+.entry time,.agenda time{font-size:12px;color:#98acba;font-variant-numeric:tabular-nums;line-height:20px}
+.entry i{width:7px;height:7px;border-radius:50%;margin-top:6px;background:var(--tone);box-shadow:0 0 0 4px #8cc6d810}
+.entry:not(:last-child) i:after{content:"";position:absolute;width:1px;background:#85bbd129;top:23px;bottom:-6px;left:56px}
+.entry label{color:var(--tone);display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer}
+.entry label span{color:#9bafbd;font-size:11px;margin-left:auto}
+.entry p{margin-top:5px;line-height:1.72;font-size:14px}
+.entry em{font-style:normal;color:#fff0d9}
+.entry:hover p,.reslink:hover strong,.agenda button:hover,.house:hover,.familyTree button:hover strong{color:var(--gold)}
+.wide,.locate{border-radius:10px;background:var(--hover);padding:11px;border:1px solid var(--line);width:100%;color:var(--gold)}
+.wide:hover,.locate:hover,.placegrid button:hover{background:#23394b}
+.search,.chips button,.traits span{background:var(--hover);border-radius:9px}
+.search{display:flex;align-items:center;gap:10px;color:#96aeba;border:1px solid var(--line);padding:10px 12px}
+#find{flex:1;min-width:0;color:var(--ink)}
+#find::placeholder{color:var(--muted)}
+.chips,.traits{gap:7px;margin:14px 0;flex-wrap:wrap}
+.chips button,.traits span{padding:6px 10px;font-size:12px;color:#bacbd5}
+.chips button.sel,.chips button:hover{color:var(--gold);background:#d6ad691e}
+.resident{padding:14px 0;border-bottom:1px solid var(--line);gap:6px}
+.resident .reslink{gap:12px}
+.col{min-width:0}
+.col strong{font-weight:500;letter-spacing:.04em;font-size:15px;margin-right:3px}
+.brief{display:block;color:#9aafbd;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.backrow{justify-content:space-between;padding:17px 0;margin-bottom:17px;border-bottom:1px solid var(--line)}
+.profile .personLead{margin:24px 0 21px;gap:20px}
+.profile .personLead h2{font-size:25px}
+.profile{border-bottom:1px solid var(--line)}
+.locate{color:var(--aqua);font-size:13px;justify-content:flex-start}
+.traits span{color:#afbfc8;background:none;padding:2px 8px 2px 0}
+.chips button{flex:1;white-space:nowrap;padding:7px 5px}
+.story,.bio{padding:17px;background:#192d3d;border-radius:13px}
+.story p,.bio p,.chronicle p,dialog p{color:#c1d0db;line-height:1.85;font-size:14px}
+.story .eyebrow{margin-bottom:9px}
+.story h3{margin-bottom:8px}
+.story .link,.bio .link{color:var(--aqua);margin-top:12px}
+.place h2{display:flex;align-items:center;gap:10px;color:var(--gold);margin-bottom:8px}
+.agenda button{display:flex;align-items:start;width:100%;justify-content:start;text-align:left;gap:19px;padding:8px 0}
+.agenda .now,.agenda .now time{color:var(--aqua)}
+.agenda small,.house small,.speech small{display:block;margin-top:3px}
+.familyTree section{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;padding-top:18px}
+.familyTree label,.chronicle time{font-size:12px;color:var(--gold)}
+.familyTree section>div{display:flex;justify-content:space-around;position:relative}
+.familyTree section+section>div:before{content:"";position:absolute;width:1px;height:15px;left:50%;top:-16px;background:#ffffff3b}
+.familyTree button{padding:8px;flex-direction:column;gap:3px;min-width:70px;font-size:13px}
+.familyTree button.self{background:var(--hover);border-radius:9px;color:var(--gold)}
+.house{justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.house strong{font-size:15px;font-family:var(--serif)}
+.pile{margin-left:auto}.pile .avatar{margin-left:-10px;box-shadow:0 0 0 2px var(--base)}
+.hint{padding:8px 0 13px;line-height:1.8}
+.chronicle{border-left:1px solid #bd9d6555;margin-left:5px;padding-left:19px}
+.chronicle article{margin:23px 0;position:relative}
+.chronicle article:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);position:absolute;top:8px;left:-23px}
+.chronicle h3{margin:3px 0 6px}
+.line{flex:1;height:5px;background:#9bc6d823;border-radius:6px;overflow:hidden}
+.line i{display:block;height:100%;background:var(--aqua);border-radius:6px}
+.story .line{margin:15px 0 1px}.story .line i{background:var(--gold)}
+.stock{display:flex;align-items:center;gap:12px;font-size:13px;padding:6px 0}
+.stock strong{width:65px;text-align:right;font-weight:500}
+.placegrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.placegrid button{font-size:13px;color:#d7e3e7;border-radius:8px;background:var(--hover);padding:11px;gap:6px;justify-content:flex-start}
+.placegrid button svg{color:var(--gold)}
+.placegrid small{margin-left:auto}
+.calendar{justify-content:space-between}.calendar i{width:36px}
+#dialog{width:min(92vw,455px);max-height:82dvh;padding:0;background:#142738;border:1px solid #496276;box-shadow:0 24px 100px #02101a99;color:var(--ink);border-radius:18px;overscroll-behavior:contain}
+#dialog::backdrop{background:#04121fc2;backdrop-filter:blur(5px)}
+#dialogBody{padding:27px}
+#dialog .eyebrow{margin-bottom:7px}
+#dialog h2{font-size:21px;line-height:1.65;margin:15px 0 21px}
+#dialog h3{margin:15px 0 5px;font-size:17px;color:var(--gold)}
+#dialog blockquote{font-family:var(--serif);color:#bfd9d9;border-left:2px solid var(--gold);padding:4px 0 4px 15px;font-size:17px}
+.dismiss{float:right;margin:-10px -10px 0 0}
+.jump{flex-wrap:wrap;gap:11px;margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+.jump :last-child{margin-left:auto;color:var(--aqua)}
+.speech{display:flex;gap:13px;align-items:start;margin:14px 0}
+#toast{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:#20394a;padding:10px 18px;border-radius:20px;z-index:10;box-shadow:0 6px 24px #0004}
+@media(min-width:1550px){:root{--gutter:30px;--header:81px}.entry p{font-size:15px}.hero{padding:22px}.population{padding:20px 0}}
+@media(max-width:1160px){:root{--gutter:20px;--header:65px}#mast{padding:0 17px}.skybox{gap:12px}#brand span{display:none}#brand{gap:7px}.mapTools{right:15px}.tools{gap:5px}#clock{font-size:20px}}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr) 305px}#mast{padding:0 12px}.tools{gap:0}#today{display:none}.skybox i{display:none}.population{gap:7px}#tides{padding:8px 12px;left:14px}#tides>svg{width:105px;height:25px}#tides b{font-size:13px}#pins .mapTag{height:27px;font-size:12px;gap:4px;padding:0 7px}.rosette{width:38px;top:10px;left:11px}.chips{gap:4px}.entry{gap:6px}.entry:not(:last-child) i:after{left:51px}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ :root{--header:58px;--gutter:20px}
+ main{grid-template-columns:1fr;grid-template-rows:min(43dvh,80vw) minmax(0,1fr)}
+ #brand img{width:33px;height:33px}#brand h1{font-size:22px}#brand{gap:4px}
+ #mast{gap:6px}#expand{display:none}#live{font-size:0;gap:0}.skybox{gap:10px;position:static;transform:none}
+ #clock{font-size:17px}#clock small{font-size:14px}
+ #climate{font-size:12px;gap:4px}#climate svg{width:16px}
+ #panel{border:0;border-top:1px solid var(--line)}
+ #tabs{height:49px}.population{padding:10px 0}.population b{font-size:16px}
+ #tides{left:11px;bottom:10px;padding:5px 10px}#tides>svg{display:none}#tides>div{font-size:11px}
+ .mapTools{bottom:10px;right:10px;display:flex;gap:6px}
+ .mapTools div{flex-direction:row}.mapTools button{height:33px;width:33px}.mapTools svg{width:16px}
+ #minus{border-top:none;border-left:1px solid #fff3}
+ .rosette{width:27px;top:4px;left:9px}.rosette span{font-size:10px}
+ #pins .mapTag{font-size:11px;height:24px;padding:0 6px;letter-spacing:0;margin-top:-10px}
+ .mapTag svg{width:12px;height:12px}.mapTag:before{height:9px;bottom:-9px}.mapTag:after{bottom:-9px;width:4px;height:4px}
+ #follow{bottom:9px;left:11px;translate:0 0;height:35px;padding:7px 15px}#scene:has(#follow:not([hidden])) #tides{display:none}
+ .focusHeader{margin:12px 0 8px}.hero{padding:14px 16px}.hero .avatar{width:50px!important;height:50px!important}.hero h2{font-size:20px}.inspect{padding-top:10px}
+ .section{margin:16px 0 10px}
+ .pad{padding-bottom:max(26px,env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){#live{display:none}#mast{padding:0 7px}.tools button{width:32px}#brand img{width:29px}#brand h1{font-size:20px}.skybox{gap:6px}#clock small{display:none}#pins .mapTag svg{display:none}.pad{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.oral{width:100%;color:#e6d5b8;text-align:left;padding:12px 0;gap:8px;justify-content:flex-start;border-bottom:1px solid var(--line)}
+.oral svg:last-child{margin-left:auto}
+.oral:hover{color:var(--aqua)}
+.trail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.trail>svg{color:var(--dim)}
+.trail button{font-size:12px;flex-direction:column}
+.calendar input{font-size:16px;width:167px;font-weight:500;letter-spacing:.04em;cursor:pointer;color:#e5edee}
+.digest .headline{font-family:var(--serif);font-weight:600;font-size:17px;margin:10px 0;text-align:left;display:flex;justify-content:space-between;width:100%}
+.digest .headline:hover{color:var(--gold)}
+.digest p{font-size:13px}
+.digest .link{font-size:12px;flex-wrap:wrap;justify-content:flex-start}
+@media (min-width:761px) and (max-aspect-ratio:1/1){main{grid-template-rows:min(49dvh,70vw) minmax(0,1fr)}}
+@media (max-height:480px) and (max-width:760px) and (min-width:550px){main{grid-template-rows:100%;grid-template-columns:minmax(0,1fr) 265px}.population{gap:2px}.population .link,.population span{font-size:11px}.pad{padding-inline:12px}.mapTools{flex-direction:column}.mapTools div{flex-direction:column}#pins .mapTag svg{display:none}}
+</style>
+<meta name="description" content="一座与北京时间同步的孤岛。走进二十户人家，跟随一百名岛民的日常，听他们讲起旧日的洄屿。">
+<link rel="canonical" href="https://q-78.github.io/huiyu-island/">
+<meta property="og:title" content="洄屿 · 岛屿观察志">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://q-78.github.io/huiyu-island/">
+<meta property="og:description" content="一座与北京时间同步的孤岛。走进二十户人家，跟随一百名岛民的日常，听他们讲起旧日的洄屿。">
+<meta property="og:image" content="https://q-78.github.io/huiyu-island/huiyu-night.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<noscript>请开启 JavaScript，才能查看岛上的实时生活。</noscript>
+<header id="mast">
+ <div id="brand"><img src="assets/mark.svg" alt=""><h1>洄屿</h1><span>岛屿观察志</span></div>
+ <div class="skybox"><span id="climate"></span><i></i><span id="today"></span><strong id="clock">00:00<small>:00</small></strong><span id="live" title="与东八区时间同步"><b class="led"></b>实时</span></div>
+ <div class="tools"><button id="sound" class="circle" aria-label="开启海浪声" title="开启海浪声"></button><button id="expand" class="circle" aria-label="全屏" title="全屏"></button><button id="guide" class="circle" aria-label="观察说明" title="观察说明"></button></div>
+</header>
+<main>
+ <section id="scene" aria-label="洄屿互动地图">
+  <div id="seabed"></div>
+  <div id="map">
+   <img id="dusk" src="assets/dusk.webp" draggable="false" alt="洄屿夜景">
+   <img id="day" src="assets/day.webp" draggable="false" alt="洄屿日景">
+  </div>
+  <canvas id="motion" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div id="pins"></div>
+  <div class="rosette" aria-hidden="true"><span>N</span><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none"/><path d="M30 1L35 25 59 30 35 35 30 59 25 35 1 30 25 25Z" fill="none"/><path d="M30 2V30L25 25ZM30 30L59 30 35 35ZM30 30V59L35 35ZM30 30H1L25 25Z" fill="currentColor"/><path d="M12 12L17 17M43 43L48 48M12 48L17 43M43 17L48 12"/></svg></div>
+  <div class="mapTools">
+   <button id="tags" title="切换地名" aria-label="切换地名"></button>
+   <button id="home" title="回到全岛" aria-label="回到全岛"></button>
+   <div><button id="plus" aria-label="放大" title="放大"></button><button id="minus" aria-label="缩小" title="缩小"></button></div>
+  </div>
+  <div id="tides"></div>
+  <button id="follow" hidden></button>
+ </section>
+ <aside id="panel">
+  <nav id="tabs"></nav>
+  <div id="reader"></div>
+ </aside>
+</main>
+<dialog id="dialog"><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+// 岛民志。所有空间坐标均使用原画的 1536 × 1024 坐标系。
+(function(root){
+'use strict'
+const locations = [
+ ['old','榕树埕',765,476,'tree','岛上人把树下的空地叫作「埕」。每到初一，二十户人家就在这里交换种子、议定水渠的开合。'],
+ ['port','回帆港',782,681,'anchor','两道石堤挡住南来的长涌。船回港时要把一瓣贝壳挂回墙上，好让守夜人清点。'],
+ ['farm','云阶田',267,441,'sprout','石坎一级接着一级，顺山势收集雨水。每家都留一畦田给那些暂时不能下地的人。'],
+ ['lake','青瓷潭',1096,266,'drop','洗衣在桥下，打水在桥上。孩子们从学会走路起，就知道不能把泥脚伸进凉潭里。'],
+ ['light','东岬灯塔',1420,382,'tower','第一盏岸灯只是油碟和贝壳。现在每晚都有两位守灯人上山，天亮才把钥匙交出去。'],
+ ['star','望星台',454,105,'star','岛民把潮水、花期和星图记在同一册纸上，台顶的铜筒是三代匠人陆续磨出来的。'],
+ ['school','潮声学堂',734,252,'book','学堂里没有铃。老师把木板在门前敲三下，连梯田旁的人也听得见。'],
+ ['tea','听潮茶寮',593,640,'cup','门口总有一壶温水。进山的人借一把竹杖，下山时把它倚回廊柱。'],
+ ['craft','百工坊',970,549,'hammer','船骨、陶器、棉布在同一进院落里成形。墙上满是孩子第一次学写的名字。'],
+ ['clinic','草木庐',1044,405,'leaf','山风穿堂，吹过晒药的竹簟。西窗朝着港口，夜里也有人来叩门。']
+].map(([id,name,x,y,icon,story])=>({id,name,x,y,icon,story}))
+// 本家旧物和家传口述。长辈与后辈对同一段往事有不同视角。
+const families=[
+ ['沈','守光里',1383,367,'一把铜钥匙','那年大雾压了九天，祖父把船上的铜铃挂在东岬，靠声响引回了四条船。'],
+ ['林','乌桕院',511,466,'半张老渔网','最初织网用的是苎麻，放一夜就发硬。家里至今有人会用米汤给麻线回软。'],
+ ['陶','青瓦厝',568,488,'缺口的白瓷碗','旧窑第一次烧出白釉，分碗时只剩下一只有缺口。它后来盛过每个孩子的第一口饭。'],
+ ['温','杏枝巷',1015,415,'一本草木谱','一场高热病后，家里人沿着山路种下了成排的药草，直到今天还在补种。'],
+ ['许','潭边小筑',922,302,'水纹石尺','旱年，太婆在潭边刻下最低的水位，嘱咐儿孙水落到这条线就该停种第二季稻。'],
+ ['方','竹篱下',314,333,'三粒紫米种','当年台风掀翻了种仓，家里从墙缝拾到三粒谷子，繁出了整片紫稻。'],
+ ['顾','石桥头',920,369,'一块桥石拓片','桥墩是落潮时才凿好的。老石匠把名字藏在了朝水的那一面。'],
+ ['叶','潮音巷',905,636,'一张褪色的曲谱','祖辈唱歌时用脚踏着木板给桨手打拍子，如今这段旋律被用来哄小孩睡觉。'],
+ ['季','南窗院',1037,677,'一只带结的绳圈','每逢新船下水，船匠就给绳子添个结。最旧的结已经分不清是哪条船了。'],
+ ['周','山月居',596,339,'粗磨的玻璃片','祖上把透亮的砂粒熔成了玻璃。头一块镜片照出来的月亮有两层边。'],
+ ['陆','石阶巷',655,362,'一本雨簿','旧宅的房梁裂过三回，家里自那时起就开始量雨，连下雨的时辰也写进簿子。'],
+ ['何','清露台',382,477,'一只藤篮','很久以前井水发咸，祖母每天背两罐淡水送给山下的孩子。'],
+ ['江','帆影居',524,669,'一枚鱼骨针','这家人以缝帆出名。祖传的长针已经钝了，仍用来挑开最难解的绳扣。'],
+ ['柳','上田里',214,409,'一架木秤','灾年开仓，太公坚持把秤挂在屋外。分了多少米，路过的人都看得见。'],
+ ['程','瓦雀院',690,552,'一块雕花檐瓦','那只雀原是孩子捏的泥玩具，父亲舍不得丢，便让它在屋顶住了下来。'],
+ ['齐','松风里',688,294,'一管竹哨','早先砍竹的人约好用不同的哨音报平安，最短的三声是说快回家吃饭。'],
+ ['夏','花屿巷',543,406,'一张染布样','有人把晒坏的布浸在蓝草缸里，竟染出了海水一样的颜色。'],
+ ['桑','湾口厝',430,694,'一盏小桨灯','旧时每年第一批鱼获靠岸，家里的长子就把小灯点起来，送到最老的船上。'],
+ ['陈','东麓里',916,462,'一片红木牌','搬离旧村那年，祖先把老门楣锯成木牌，写下沿途遇见的每一道泉。'],
+ ['白','望潮院',1062,641,'一枚磨平的贝扣','家里有个旧约，孩子第一次独自过桥，衣袖上就缝一颗小贝扣。']
+].map(([surname,house,x,y,item,history],i)=>({i,surname,house,x,y,item,history,id:'h'+i,members:[]}))
+const sites=Object.fromEntries([...locations,...families.map(f=>({...f,name:f.house,icon:'home',story:f.history}))].map(l=>[l.id,l]))
+const jobs={
+ light:'守灯人 巡灯员 灯具匠',port:'渔人 船匠 潮汐记录员 引航员 织网人 港口守夜人 水手 修帆匠',farm:'稻农 菜农 育种人 守渠人 果农',old:'岛史记录员 乐师 信使 木刻师',star:'观星人 测候员 磨镜师',lake:'护林人 引水人 采茶人 守潭人',tea:'茶师 点心师 厨师 酿酒师',craft:'陶工 木匠 染布师 织工 竹匠 画师 铁匠 制纸人',school:'教师 抄书人 学生',clinic:'医师 药师 护理员'
+}
+const jobSite={}
+for(const [place,names] of Object.entries(jobs)) for(const name of names.split(' ')) jobSite[name]=place
+const cohorts=[
+ ['照川 回舟 砚青 云起 望潮 见山 柏舟 砚秋 怀真 远树 泽生 景岚 南星 岩 石川 照野 潮生 维舟 怀青 行简 长安 桐 安屿 岸平 叙川','灯具匠 水手 竹匠 木匠 画师 船匠 渔人 陶工 药师 守灯人 稻农 木匠 乐师 引航员 观星人 测候员 果农 修帆匠 守渠人 木刻师 磨镜师 染布师 港口守夜人 护林人 厨师'],
+ ['小满 余音 书禾 南风 岛晴 望舒 织云 岁宁 敏之 沐秋 月琴 兰因 松雪 香草 海棠 念慈 云苓 秋实 盈竹 雁回 芷兰 听荷 清圆 知夏 晚晴','巡灯员 织工 抄书人 信使 采茶人 观星人 织网人 制纸人 医师 守潭人 育种人 竹匠 茶师 点心师 教师 潮汐记录员 引水人 修帆匠 稻农 画师 教师 染布师 护理员 菜农 酿酒师'],
+ ['广源 海平 松年 庆和 仲山 石根 望海 明远 方舟 知行 守义 文泉 桂香 桂英 兰芝 银杏 春禾 小梅 玉莲 佩芸 素心 月华 海燕 玉兰 秋水','守灯人 渔人 陶工 药师 引水人 稻农 竹匠 乐师 船匠 磨镜师 测候员 菜农 织工 稻农 岛史记录员 采茶人 织网人 修帆匠 铁匠 育种人 木刻师 制纸人 茶师 医师 抄书人'],
+ ['小舟 阿树 小石 阿沐 豆子 寻星 远 帆 小雨 知远 景明 望野 时安 桃子 小禾 贝贝 朵朵 艾 青苗 可心 沐晴 知鱼 诗雨 阿月 春芽','']
+]
+const ageLists=[[23,22,25,24,26,36,38,39,41,37,43,44,42,46,45,47,49,48,51,49,53,52,54,54,55],[21,24,23,25,27,35,37,36,39,37,40,42,41,44,43,45,47,46,49,48,50,51,52,53,52],[65,67,68,66,64,69,71,72,70,69,73,74,64,65,63,65,62,72,72,75,74,76,78,80,80],[4,5,6,7,8,9,11,12,13,14,15,16,17,4,5,6,7,9,10,11,12,14,15,16,17]]
+const traits='沉着 好奇 坦率 害羞 温厚 倔强 敏锐 细致 慢热 念旧 大胆 爽朗 寡言 谨慎 随和 要强 热心 机敏 有耐心 直率'.split(' ')
+const hobbies='收集带孔的小石子/在木片上画潮线/跟着风声哼小调/把落叶夹进旧书/照料屋檐下的燕巢/记住每条船的名字/学辨夜空里的星群/做掌心大小的木船/给猫起古怪的名字/数雨落进水缸的声音/用野果试新的染料/画不同季节的云/把花籽藏进布包/在门前摆一碗清水给鸟喝/搜集老人讲的怪谈/用贝壳排出星图/沿着老石墙找蜗牛/蹲在桥边看小鱼/认山里的药草/把旧物修好再送人/给每次满潮写短诗/临摹老门楣上的花纹/跟孩子比谁的石头跳得远'.split('/')
+const people=[],links=[]
+function tie(a,b,ab,ba){
+ links.push([a,b,ab],[b,a,ba])
+}
+function add(i,c,n,g,sex){
+ const f=families[i],id=c*25+n
+ const birthClan=c===1?(i+7)%20:c===2&&sex==='女'?(i+11)%20:i
+ const job=c===3?(ageLists[c][n]<6?'幼童':'学生'):cohorts[c][1].split(' ')[n]
+ const night=[0,9,14,22,25,30,47,40,33].includes(id)
+ const age=ageLists[c][n]
+ const p={id,name:families[birthClan].surname+cohorts[c][0].split(' ')[n],sex,home:f.id,family:i,clan:birthClan,g,job,site:jobSite[job]||f.id,night,age0:age,
+   dob:[2026-age,1+((id*7+3)%12),1+((id*13+7)%28)],traits:[traits[(id*7+5)%20],traits[(id*11+2)%20]],hobby:hobbies[(id*13+4)%hobbies.length],kin:[]}
+ if(p.dob[1]===12&&p.dob[2]>16)p.dob[0]--
+ people[id]=p;f.members.push(id)
+ return id
+}
+const childSet=[[0,13],[1,15],[2,17],[3,18],[4],[5,14],[6,16],[7,19],[8,21],[9],[10],[11],[12],[20],[22],[23],[24],[],[],[]]
+for(let i=0;i<20;i++){
+ const elders=[]
+ if(i<12)elders.push(add(i,2,i,0,'男'))
+ if(i<5||i>=12)elders.push(add(i,2,i<5?12+i:17+i-12,0,'女'))
+ const dad=add(i,0,i+5,1,'男'),mom=add(i,1,i+5,1,'女')
+ tie(dad,mom,'妻子','丈夫')
+ if(elders.length===2)tie(...elders,'妻子','丈夫')
+ for(const e of elders){
+   tie(dad,e,people[e].sex==='男'?'父亲':'母亲','儿子')
+   tie(mom,e,people[e].sex==='男'?'公公':'婆婆','儿媳')
+ }
+ const children=childSet[i].map(k=>add(i,3,k,2,k<13?'男':'女'))
+ if(i>=10)children.push(add(i,(i-10)%2,Math.floor((i-10)/2),2,i%2===0?'男':'女'))
+ for(const a of children){
+   const son=people[a].sex==='男'
+   tie(a,dad,'父亲',son?'儿子':'女儿');tie(a,mom,'母亲',son?'儿子':'女儿')
+   for(const e of elders)tie(a,e,people[e].sex==='男'?'爷爷':'奶奶',son?'孙子':'孙女')
+ }
+ if(children.length===2){
+   children.sort((a,b)=>people[b].age0-people[a].age0)
+   tie(...children,people[children[1]].sex==='男'?'弟弟':'妹妹',people[children[0]].sex==='男'?'哥哥':'姐姐')
+ }
+}
+people[88].dob=people[75].dob.slice()
+for(const [a,b,label] of links)people[a].kin.push({id:b,label})
+for(const p of people){
+ p.friend=25*Math.floor(p.id/25)+(p.id%25+7)%25
+ p.mentor=p.g===2?people.find(q=>q.site===p.site&&q.g<2&&q.home!==p.home)?.id:null
+}
+const chronicles=[
+ ['年代不详','榕下结埕','老人说，岛上还没有一块瓦时，潮水已经在替人计时。各家把贝壳埋在同一棵榕树下，约好有事去树下说。'],
+ ['1796','第一册水簿','现存最老的纸页上写着二十个姓氏。记账人只记了各户领走多少竹筒淡水，谁也没有写自己从哪里来。'],
+ ['1851','山腰的稻田','山坡一度只长矮草。几户人沿着石缝砌起第一条田埂，泉水从此能在岛上多留一季。'],
+ ['1913','东岬守灯','连续九夜的雾过后，各家凑出铜和灯油，在东岬修了石灯塔。交接灯钥匙的习惯一直延续到今天。'],
+ ['1958','南湾大涌','旧港的木桩全被海水拔走。重建时，两道堤岸第一次合成弧形，给归船留下避风的水面。'],
+ ['1987','星历开篇','望星台安好了第一具转得动的铜镜筒。第一张星图的背面，是三个磨镜人轮流写下的晚饭菜单。'],
+ ['2012','归还的种子','各家把最好的谷种分成两包，一包留作自用，一包封进公仓。第二年，紫米又在梯田里成片抽穗。']
+]
+const data={locations,sites,people,families,chronicles}
+if(typeof module!=='undefined')module.exports=data
+else root.IsleData=data
+})(globalThis)
+</script>
+<script>
+(function(root){
+'use strict'
+const data=typeof module!=='undefined'?require('./people.js'):root.IsleData
+const {people:P,sites:S,families:F}=data
+const DAY=1440,offset=480,minute=(ms=Date.now())=>Math.floor(ms/60000)+offset
+const epoch=minute(Date.UTC(2026,11,14,16)),launch=epoch+DAY*2
+const pad=i=>String(i).padStart(2,'0'),time=t=>pad(Math.floor(t%DAY/60))+':'+pad(Math.floor(t%60))
+const stamp=t=>new Date(t*60000).toISOString().slice(0,10)
+const split=t=>stamp(t).split('-').map(Number)
+const age=(p,t)=>{const [y,m,d]=split(t);return y-p.dob[0]-Number(m*100+d<p.dob[1]*100+p.dob[2])}
+function rand(x,s=0){
+ x=(Math.imul(x,0x45d9f3b)+Math.imul(s,0x7feb352d))|0
+ x=Math.imul(x^x>>>16,0x7feb352d);x=Math.imul(x^x>>>15,0x846ca68b)
+ return ((x^x>>>16)>>>0)/4294967296
+}
+function pick(xs,x,s=0){return xs[Math.floor(rand(x,s)*xs.length)]}
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+function tide(t){
+ const phase=(t-epoch+124)*2*Math.PI/745.2
+ return {level:1.85-1.3*Math.cos(phase),rising:Math.sin(phase)>0}
+}
+const weatherNames=['晴','多云','薄雾','小雨','阵雨']
+function sky(t){
+ const day=Math.floor(t/DAY),slot=Math.floor(t/240)
+ const type=pick([0,0,0,0,1,1,1,2,3,4],slot,5)
+ const annual=Math.cos((day-20657)/365.242*2*Math.PI)
+ const temp=Math.round(21+annual*6+Math.cos((t%DAY-860)/DAY*Math.PI*2)*3+rand(day,23)*3-1-(type>=3?2:0))
+ return {type,name:weatherNames[type],temp,wet:type>=3}
+}
+const focus={
+ light:'擦拭灯室的弧形玻璃/校准转灯的摆锤/沿外廊逐个检查铜扣/给灯芯添油/把海面能见度写进交班簿/在风口听转轴的声音',
+ port:'检查系船的绳结/数石堤边的归船/顺着木栈桥巡看/把湿缆绳卷回桩上/在水尺旁记潮高/清点挂在墙上的贝壳',
+ star:'对照星历描摹天象/给镜片拂去细尘/抄录风向和云量/检查铜筒的刻度/翻查去年的潮历/核对星图上最暗的那一笔',
+ farm:'顺着田埂查看水位/翻晒干燥的谷种/清理被落叶堵住的水口/在田边扎草绳/给种袋换上新木签/沿水渠补泥',
+ old:'把树下的木凳排好/在榕下收集旧村的故事/听邻里闲谈/抄写公仓的木牌/看孩子们跳格子/守着树下的交换摊',
+ lake:'看护水源/清扫桥面的落叶/对照岸边的水纹石/沿潭岸巡查/疏通山泉/观察水草的长势',
+ tea:'看顾炉火/收拾窗下的矮桌/准备午后的茶点/用井水洗茶盏/揉一盆新面/照料刚煮开的甜汤',
+ clinic:'整理药柜/核对药纸上的字/守着草木庐的门廊/换洗干净的布巾/整理出诊的布包/给来客留一壶温水',
+ school:'读一段老岛志/校对上周的雨量记录/修补一本散页的书/描画岛屿的轮廓/临摹古老的贝纹/整理学堂的书架',
+ craft:'把工具归拢到案边/琢磨祖传的纹样/清点小库里的物料/试用新做的工具/在院子里挑选材料/把客人订的物件包好'
+}
+for(const k in focus)focus[k]=focus[k].split('/')
+const skilled={船匠:'刨平船骨的接头',画师:'为海湾的木船调蓝色',织网人:'在膝头补网眼',陶工:'给陶碗修坯',染布师:'翻动染缸里的棉布',岛史记录员:'誊写旧村口述',制纸人:'抄起一帘新纸',磨镜师:'细磨一块带气泡的镜坯',采茶人:'在阴凉处摊晾茶叶',稻农:'挑选下一季的稻种',竹匠:'把细竹削成篾条',木匠:'用刨子推一块榉木',学生:'默读昨天写的短文',织工:'往木梭上缠线',果农:'修剪田边的果树',教师:'给一摞习作写评语',医师:'问诊后记录脉象',厨师:'慢慢煨着一锅鱼汤',修帆匠:'在帆角补上厚布',点心师:'蒸刚发好的米糕',乐师:'给旧琴调弦',药师:'把干药材分装进小罐',茶师:'试一壶新茶',酿酒师:'揭开酒坛闻香',测候员:'记录风向的变化',育种人:'比较两批籽粒的大小',菜农:'移栽一畦菜苗',铁匠:'在砧旁修理锄头',抄书人:'誊清发黄的旧书页',木刻师:'替门楣的雀鸟添上翅膀',信使:'整理各家的信笺',灯具匠:'调整油灯的灯罩'}
+const rest=['整理旧物','伏在窗边读书','给家里缝补衣物','洗净一小篮菜','在门口歇脚','把潮湿的鞋子摆到风口','坐在窗下发呆','翻看旧相册']
+const free={old:'在榕树下散步',port:'在栈桥上看船',tea:'在茶寮听邻里聊天',lake:'在桥头看水纹',craft:'帮工坊收拾院子',farm:'顺着田埂散步',school:'翻阅学堂的藏书',star:'到望星台眺望',light:'在东岬看海'}
+const cache=new Map()
+function plan(p,day){
+ const key=day*100+p.id
+ if(cache.has(key))return cache.get(key)
+ if(cache.size>600)cache.clear()
+ const r=(n,span)=>Math.floor(rand(day+p.id*13469,n)*span)
+ const h=p.home,w=p.site,delta=r(3,38),home=pick(rest,day,p.id)
+ const student=p.job==='学生'||p.job==='幼童',elder=p.g===0
+ const friend=P[p.friend]
+ const roam=sky(day*DAY+1040).wet?pick(['tea',h,'craft'],day,p.id):pick(['old','tea','lake','port',friend.site==='clinic'?'old':friend.site,h],day,p.id+5)
+ const out=free[roam]||'到邻里家串门'
+ const job=skilled[p.job]||null
+ const todo=a=>[w,job&&a===0?job:focus[w]?focus[w][r(a+6,6)]:'在家玩积木','work']
+ const z=[h,'熟睡中','sleep'],meal=[h,'和家人吃饭','meal']
+ const leisure=[roam,roam===h?home:out,'free']
+ let a
+ if(p.night){
+  a=[[0,...todo(1)],[146+delta,...todo(2)],[305+delta,w,'整理值夜的交接簿','work'],[369+delta,...meal],[415+delta,...z],[855+delta,...meal],[925+delta,...leisure],[1090+delta,...meal],[1145+delta,h,home,'home'],[1210+delta,...todo(0)],[1338+delta,...todo(3)]]
+ }else{
+  const wake=(elder?316:student?393:353)+delta
+  const dayoff=(day+p.family)%7===0&&!student||student&&[2,3].includes(day%7)
+  const work=student&&p.job==='幼童'?[h,'在家玩积木','home']:todo(0)
+  a=[[0,...z],[wake,h,'起床洗漱','home'],[wake+24,...meal],[460+delta,...(dayoff?leisure:work)],[593+delta,...(dayoff?[h,home,'home']:todo(1))],[698+delta,...meal],[748+delta,h,'午间小憩','home'],[795+delta,...(dayoff||elder?leisure:todo(2))],[970+delta,...leisure],[1071+delta,...meal],[1131+delta,...(r(17,3)===0?['old','在榕树下乘凉','free']:[h,home,'home'])],[(student?1230:elder?1250:1300)+delta+r(51,44),...z]]
+ }
+ cache.set(key,a);return a
+}
+function status(p,t){
+ const day=Math.floor(t/DAY),a=plan(p,day),m=t-day*DAY
+ let i=a.length-1
+ while(i>0&&a[i][0]>m)i--
+ const [start,to,act,kind]=a[i],from=i?a[i-1][1]:to
+ const duration=from===to?0:Math.ceil(Math.hypot(S[from].x-S[to].x,S[from].y-S[to].y)/118)+2
+ const progress=duration?(m-start)/duration:1
+ const moving=progress<1
+ return {place:to,from,progress,kind:moving?'walk':kind,act:moving?'步行去'+S[to].name:act,since:day*DAY+start,duration}
+}
+const projects=[
+ ['修补回帆港西堤','port',36,'风浪把西堤的碎石淘空了。趁着落潮，把凹陷处补回去。','填实了一段石缝','潮水再也没漫过西堤的第一阶。'],
+ ['重开梯田引水沟','farm',32,'分出一道细渠，让最远的几畦田也能喝到山泉。','疏通了一段水沟','最远的石坎也漫起了一层薄水。'],
+ ['重抄家藏水簿','school',35,'旧纸一碰就裂，学堂打算给写满名字的水簿留本副本。','誊清了水簿的一页','第一册水簿的副本被存进学堂。'],
+ ['给老榕树架支柱','old',24,'最靠南的树枝垂得太低，木匠为它画了两种支架。','打磨了支架的榫头','老榕树有了新的支柱。'],
+ ['更换灯塔窗棂','light',30,'灯室有一扇木窗开始漏风。','刨好一根窗条','夜里透进灯室的风停了。'],
+ ['修整潭边石阶','lake',28,'石阶的青苔让挑水的人走不稳。','清理了一级石阶','桥下的小径重新通了。']
+]
+const scenes={
+ light:['把一盏备用灯挪到了背风面','听见铜罩里传来一阵很轻的嗡鸣','从窗缝里取出一片卡住的松针','在海图的东角画了一个小圆圈','拧紧了有些松动的铰链','把旧灯芯折起来，留给下一班人看','隔着玻璃数了三遍水里的灯影','在窗沿发现一枚白色的鸟羽'],
+ port:['把一只小船向避风处挪了半丈','捞起一只漂到岸边的木勺','在水尺旁添了一道粉笔线','把最外侧的缆绳又系了一遍','帮栈桥下的小蟹翻了个身','听见浪声从石堤的缝里钻出来','把船舷上积的水舀干净','发现浮标已经漂过了第三根桩'],
+ star:['在星图空白处画了一条短弧','给旧星历补上一张夹页','把铜筒转向东岬上方','在观测簿上记下云移动的方向','把镜片上结的细露擦干','试着用两根细线确定正北','翻到了祖辈留下的一页观测笔记','把旧镜盖放在了手边'],
+ clinic:['为下一班留好了一壶热水','把晒干的草叶按气味分进纸袋','在空白的药签上画了一枝花','查了查门口还剩多少干净布巾','给一盆快蔫的薄荷浇了水','把零散的药方装订成册'],
+ farm:['把垂到水里的稻穗扶了起来','在泥地上发现一排小鸟的脚印','找到了堵住水口的碎石','用稻草给小树围了一圈','捡了一小把散落在地上的谷粒'],
+ old:['给榕树下的猫留了一块鱼干','把一段断了的秋千绳重新接好','拾起一枚被风吹落的榕果','往交换摊上放了一把野花','在长椅底下找到了丢失的布鞋'],
+ lake:['听了好一阵桥洞里的回声','把卷进泉眼的松针捞了出来','在岩石上发现了新长出的青苔','数清了潭边新生的几株树苗'],
+ tea:['把靠窗的位置让给了来客','从灶上端下一笼米糕','换了一壶新沏的热茶','在炉边烤了几片橘皮'],
+ school:['认出了旧书页上一幅熟悉的画','把一则海上的传说抄进了册子','替书架编了号','读到一首只剩半阕的歌谣'],
+ craft:['在碎陶片上试了新纹样','把一把小刀磨得锃亮','用边角料做了一只小鸟','把散落的工具按大小排成一行']
+}
+const talks=[
+ ['在想潮水的事','你说，潮水会记得自己来过多少趟吗？','要是记得，海滩上就不用留那么多贝壳了。'],
+ ['提起了那年大雾','老人说，那年大雾里只听得见铃声。','我家也有人讲过。他说先听见的是划桨声。'],
+ ['分了半块米糕','这一半给你，还温着。','下回我做了桂花馅的，给你留一块。'],
+ ['说起家里的老物件','小时候嫌它占地方。现在要是找不着，反倒心里发空。','让我看看吧，没准我也认得它。'],
+ ['聊起了海那一头','要是一直朝东划，最先看见的会是什么？','我猜是一群刚睡醒的鸟。'],
+ ['约着去看榕树','老树最靠南的那根枝子，又低了一截。','等空下来，我跟你去量一量。'],
+ ['说起故人','有时候听见背后的脚步，我还以为是从前那个人。','我也有过。别急着回头，就能多听一会儿。'],
+ ['谈起明年的灯节','这回要不要把灯做成鱼的样子？','行。我先试着弯一根细竹。'],
+ ['聊起了梦','我梦见潮水退得很远，露出一条长街。','下次你记得看看，街上有没有卖吃的。'],
+ ['认错了一种鸟','那声叫的，一定是白鹭。','要是白鹭，怎么会躲在松树顶上？'],
+ ['交换了一个小秘密','我在桥底的石头上刻了一道小小的记号。','那我先不去找，等你想告诉我的时候。'],
+ ['谈到第一本水簿','能想象吗？那一页上的人全都在这里住过。','等我们老了，也会变成纸上一行字吧。']
+]
+const debates=[
+ ['为公仓留种的事争了几句','公仓还够，为什么不多分一点？','总得留一些给没收成的时候。'],
+ ['对石桥的修法各执一词','补了又裂，干脆把旧石全换掉。','旧桥还有人记得，别急着拆。'],
+ ['没能说服对方','都说了明天再做，何必这么赶。','潮水哪会等到明天。']
+]
+const reconciliations=[['放下了上次的争执','上回我话说重了。','坐会儿吧，我也有不对的地方。']]
+const questions=[['议论起星星的来处','星星绕着同一个地方转，最早是谁让它们走起来的？','也许本来就这样。先把看见的画下来吧。'],['谈起岛的来历','石桥是人砌的。那岛呢，会不会也是谁做的？','我不知道。山里有贝壳，这件事倒值得再去看看。']]
+const impulses=['想把这件事记下来。','这会儿的风，和小时候一样。','有些事不急，等下一回潮。','忽然很想找人说说话。','这地方总有我没注意过的东西。','也许下次可以做得更好。','今天能记住的，又多了一件。']
+// 见闻通过实际同地交谈传播。只携带讲述者已经学到的事，不读取听者不在场的对话。
+function tell(w,p,q,t){
+ const known=w.lore[p.id],heard=w.lore[q.id]
+ const topics=Object.keys(known).map(Number).filter(k=>!heard[k])
+ if(!topics.length)return null
+ const k=pick(topics,t,p.id),source=known[k],f=F[k],item=f.item
+ const chain=source.chain.concat(q.id)
+ const reply=pick(['等下次走到'+f.house+'，我想自己去看一眼。','这还是我第一次听说。','原来如此。我得把这段记下来。','讲慢一些，刚才那一句我还想再听听。'],t,q.id)
+ heard[k]={t,chain}
+ return {lines:['谈起了'+f.house+'的'+item,source.chain.length>1?'我听'+P[source.chain.at(-2)].name+'说过一段旧事。'+f.history:f.history,reply],trail:{k,chain}}
+}
+function personal(w,p,q,t,loc){
+ const memory=w.notes[p.id].find(e=>e.who.length===1&&e.thought&&e.place!==loc)
+ const d=rand(t,67)
+ if(memory&&d<.38){
+  const phrase=memory.text.slice(p.name.length)
+  return ['聊起了'+S[memory.place].name+'的事','我上回在'+S[memory.place].name+phrase,pick(['怪不得刚才你一直望着那边。','真想亲眼看一看。','这事我头一次听说。','你说得这么仔细，我都好像去过了。'],t,6)]
+ }
+ if(d<.61)return ['谈到彼此的消遣','闲下来的时候，我最爱'+p.hobby+'。','我倒喜欢'+q.hobby+'。']
+ if(d<.81){
+  const weather=sky(t)
+  const reply=pick(['等我忙完这一阵，就去瞧瞧。','嗯，过一会儿再来对一遍吧。','我记得去年这时也差不多。'],t,37)
+  return ['留意到'+(weather.wet?'雨脚变了':'水位的变化'),weather.wet?'雨脚一斜，屋檐底下也躲不住了。':'水尺有 '+tide(t).level.toFixed(2)+' 米了，潮水还在'+(tide(t).rising?'往上涨。':'往下落。'),reply]
+ }
+ return null
+}
+function solo(w,p,t,loc){
+ const current=tide(t),hr=Math.floor(t%DAY/60)
+ const opts=[...(scenes[loc]||rest)]
+ const ext={
+ port:['记下了 '+current.level.toFixed(2)+' 米的潮高','数过第'+(1+Math.floor(rand(t,1)*6))+'根木桩旁的浮球','把被风吹乱的绳结分成几束','俯下身去听船底的轻响','从木缝里剔出一粒碎贝壳','在湿沙上画下了水线'],
+ light:['在第'+(1+Math.floor(rand(t,6)*39))+'级台阶上停下来听风','对着旧钟核了一遍灯的转速','在铜环上抹了薄薄一层油','用麻布包住了发烫的把手','从木箱里取出一截旧灯绳','隔海望了一会儿港湾的轮廓'],
+ star:['在纸页边写下了 '+sky(t).temp+'℃ 的气温','调整了木架的水平','把磨花的底片翻到另一面','沿着刻度尺画了几道细线','在旧簿的封面认出一个熟悉的姓','在铜镜架上找到修过的痕迹'],
+ clinic:['把干艾叶挂到了窗口','从旧药柜里取出一只青瓷罐','清点了干净的布卷','在墙角给小猫铺了一块软布','用热水烫洗药碗','把纸包上褪去的字重新描了一遍','从药箱里找到一张没有落款的旧字条']
+ }
+ opts.push(...(ext[loc]||[]))
+ if(hr<6||hr>=20)opts.push('听见远处传来两声短促的鸟鸣','掩上了迎风的窗','把桌边的灯拨亮了些','起身去接了一杯温水','在安静的夜里想起了'+F[p.family].house+'的旧事','往交班簿上记下了此刻的风声')
+ const recent=new Set(w.events.slice(0,45).filter(e=>e.who.length===1).map(e=>e.text.slice(P[e.who[0]].name.length,-1)))
+ const fresh=opts.filter(s=>!recent.has(s)&&!w.notes[p.id].slice(0,7).some(e=>e.text.includes(s)))
+ return pick(fresh.length?fresh:opts,t,p.id)
+}
+
+function empty(){
+ return {version:2,lore:P.map(p=>({[p.family]:{t:epoch-1,chain:[p.id]}})),t:epoch-1,stock:[830,940,208],project:0,done:0,completed:[],rels:{},notes:P.map(()=>[]),events:[],days:[],first:{},stats:{encounters:0,work:0},last:{},unresolved:{},insight:P.map(()=>0)}
+}
+const pairKey=(a,b)=>a<b?a+'-'+b:b+'-'+a
+function relation(w,a,b){return w.rels[pairKey(a,b)]||{n:0,bond:P[a].kin.some(k=>k.id===b)?74:P[a].friend===b||P[b].friend===a?66:37}}
+function store(w,e,sink){
+ const {t}=w
+ e.t=t;e.id=t+'-'+e.type+'-'+e.who.join('.')
+ w.events.unshift(e);if(w.events.length>1500)w.events.length=1500
+ for(const a of e.who){
+  w.notes[a].unshift(e);if(w.notes[a].length>16)w.notes[a].pop()
+  w.last[a]=t
+ }
+ if(!w.first[e.type])w.first[e.type]=e
+ if(sink)sink(e)
+}
+function cycle(w,t,sink){
+ w.t=t
+ const m=t%DAY,day=Math.floor(t/DAY)
+ const record=(type,place,who,text,extra)=>store(w,{type,place,who,text,...extra},sink)
+
+ if(!m){
+  const dayInfo={day,bonds:0,contributions:0,stock:w.stock.slice(),weather:sky(t+800).name}
+  w.days.unshift(dayInfo);w.days.length=Math.min(35,w.days.length)
+  const date=split(t)
+  for(const p of P)if(p.dob[1]===date[1]&&p.dob[2]===date[2])record('生日',p.home,[p.id],p.name+' 今天满 '+age(p,t)+' 岁了。')
+ }
+ if([430,730,1120].includes(m)){
+  const need=[33,57,3]
+  w.stock=w.stock.map((v,i)=>Math.max(0,v-need[i]))
+  if(m===730)record('公仓','old',[],'公仓拨出午间的口粮和清水，库里还存着 '+w.stock[0]+' 份口粮。')
+ }
+ if(m===1010){
+  const wet=sky(t).wet,high=tide(t).level>2
+  const gain=[(wet?82:96)+Math.floor(rand(day,21)*20)+(high?6:0)+(w.project>0?4:0),wet?240:150+Math.floor(rand(day,56)*35)+(w.project>1?9:0),12+Math.floor(rand(day,2)*8)]
+  w.stock=w.stock.map((v,i)=>Math.min([1600,2200,550][i],v+gain[i]))
+  record('收成','port',[],'田里和港口今天交了 '+gain[0]+' 份口粮。水窖又蓄进 '+gain[1]+' 桶淡水。')
+ }
+ if(m%240===0&&sky(t).type!==sky(t-1).type)record('天候','star',[],'望星台记下天色变化，'+sky(t-1).name+'转'+sky(t).name+'，气温 '+sky(t).temp+'℃。')
+ if(Math.abs(Math.sin((t-epoch+124)*2*Math.PI/745.2))<.00422){
+  record('潮汐','port',[],tide(t).level>2?'潮水抵达高位，浪花漫过最下层的系缆石。':'潮水退到最低处，一片黑亮的礁石露了出来。')
+ }
+ // 每 5 分钟选出一件可归档的小事，具体发生在该时间窗中的哪一分钟由世界种子决定。
+ const block=Math.floor(t/5)
+ if(t%5!==Math.floor(rand(block,100)*5))return
+ const active=P.map(p=>({p,...status(p,t)})).filter(a=>!['sleep','walk','meal'].includes(a.kind))
+ if(!active.length)return
+ const outside=active.filter(a=>!a.place.startsWith('h'))
+ const pool=outside.length&&rand(t,11)<.84?outside:active
+ pool.sort((a,b)=>(w.last[a.p.id]||epoch)-(w.last[b.p.id]||epoch))
+ const a=pool[Math.floor(Math.pow(rand(t,37),2)*pool.length)],p=a.p,loc=a.place
+ const other=active.filter(b=>b.place===loc&&b.p.id!==p.id)
+ const project=projects[w.project%projects.length]
+ if(loc===project[1]&&m>420&&m<1120&&age(p,t)>=15&&rand(t,63)<.68&&w.stock[2]>0){
+  w.done++;w.stock[2]--;w.stats.work++;w.days[0].contributions++
+  if(w.done===project[2]){
+   record('落成',loc,[p.id],p.name+' 做完最后一道工序。'+project[5],{project:project[0]})
+   w.completed.unshift([project[0],t]);w.project++;w.done=0
+  }else record('共建',loc,[p.id],p.name+' '+project[4]+'。'+project[0]+'，已完成 '+w.done+' / '+project[2]+' 道工序。')
+  return
+ }
+ // 熟悉的人更容易搭话，有隔阂的邻居偶尔会回避。
+ const eligible=other.filter(o=>!w.unresolved[pairKey(o.p.id,p.id)]||rand(t,o.p.id+14)<.46)
+ const next=pick(eligible.flatMap(o=>relation(w,p.id,o.p.id).bond>=60?[o,o]:[o]),t,12)
+ if(next&&rand(t,15)<.42){
+  const b=next.p.id,key=pairKey(p.id,b),r=relation(w,p.id,b)
+  const quarrel=rand(t,10)<.11&&p.age0>=12&&P[b].age0>=12
+  const ponder=w.insight[p.id]>=12&&['star','port','old'].includes(loc)&&!w.notes[p.id].some(e=>e.type==='追问')&&rand(t,13)<.012
+  const patch=w.unresolved[key]&&!quarrel
+  const oral=!patch&&!quarrel&&!ponder&&rand(t,35)<.15?tell(w,p,P[b],t):null
+  const conversation=oral?.lines||(!patch&&!quarrel&&!ponder&&rand(t,71)<.56?personal(w,p,P[b],t,loc):null)
+  const type=patch?'和解':quarrel?'争执':ponder?'追问':oral?'口述':'交谈'
+  const lines=conversation||pick(patch?reconciliations:quarrel?debates:ponder?questions:talks,t,p.id)
+  const delta=quarrel?-7:patch?6:1+Math.floor(rand(t,16)*4)
+  w.unresolved[key]=quarrel
+  const bond=clamp(r.bond+delta,0,100)
+  w.rels[key]={n:r.n+1,bond,t}
+  w.stats.encounters++;w.days[0].bonds++
+  record(type,loc,[p.id,b],p.name+'和'+P[b].name+lines[0]+'。',{dialog:lines.slice(1),change:bond-r.bond,...(oral?{trail:oral.trail}:{})})
+ }else{
+  let action=solo(w,p,t,loc)
+  if(loc==='star'||loc==='port'||loc==='lake')w.insight[p.id]++
+  if(p.job==='幼童')action=pick(['把几颗小贝壳排成了一只船','在地上画了一个大大的圆','学着海鸟叫了两声'],t,1)
+  record(a.kind==='work'?'当值':'日常',loc,[p.id],p.name+action+'。',{thought:pick([...impulses,'歇下来的时候，想去'+p.hobby+'。','明天路过'+S[P[p.friend].home].name+'，记得去看看'+P[p.friend].name+'。','不知道家里的'+F[p.family].item+'还放在老位置吗？'],t,p.id)})
+ }
+}
+function run(w,to,sink){
+ for(let t=w.t+1;t<=to;t++)cycle(w,t,sink)
+ return w
+}
+// 只给将来的决策层传递个人已知信息。没有观察者、屏幕状态、其他人的记忆或完整岛志。
+function perception(w,id){
+ const p=P[id],at=status(p,w.t),seen=at.kind==='walk'?[]:P.filter(q=>{const a=status(q,w.t);return q.id!==id&&a.kind!=='walk'&&a.place===at.place}).map(q=>q.name)
+ return {name:p.name,role:p.job,traits:[...p.traits],stories:Object.keys(w.lore[id]).map(k=>F[k].history),activity:at.act,nearby:seen,memories:w.notes[id].slice(0,6).map(e=>({text:e.text,conversation:e.dialog?.slice(),t:e.t}))}
+}
+const api={DAY,epoch,launch,minute,time,stamp,age,rand,tide,sky,plan,status,projects,relation,empty,run,perception}
+if(typeof module!=='undefined')module.exports=api
+else root.Isle=api
+})(globalThis)
+</script>
+<script>
+const glyph={
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ eye:'<path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ pulse:'<path d="M2 12h5l3-8 4 16 3-8h5"/>',
+ users:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 2q4 1 4 6"/>',
+ book:'<path d="M12 6C10 3 5 3 2 4v15c3-1 8-1 10 2 2-3 7-3 10-2V4c-3-1-8-1-10 2v15"/>',
+ moon:'<path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11ZM16 3v6M13 6h6"/>',
+ sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+ cloud:'<path d="M6 18a4 4 0 0 1 0-8 6 6 0 0 1 12-1 4.6 4.6 0 0 1 0 9Z"/>',
+ rain:'<path d="M5 14a4 4 0 0 1 1-8 6 6 0 0 1 12 1 4 4 0 0 1 1 7M8 16l-1 4m6-4-1 4m6-4-1 4"/>',
+ waves:'<path d="M2 6q2-2 5 0t5 0 5 0 5 0M2 12q2-2 5 0t5 0 5 0 5 0M2 18q2-2 5 0t5 0 5 0 5 0"/>',
+ volume:'<path d="M11 4L5 9H2v6h3l6 5ZM15 8a5 5 0 0 1 0 8M18 4q8 8 0 16"/>',
+ mute:'<path d="M11 4L5 9H2v6h3l6 5ZM16 9l6 6m0-6-6 6"/>',
+ expand:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
+ exit:'<path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+ pin:'<path d="M4 10a8 8 0 1 1 16 0q0 5-8 12-8-7-8-12Z"/><circle cx="12" cy="10" r="2.5"/>',
+ layer:'<path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+ target:'<circle cx="12" cy="12" r="7.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1"/>',
+ tree:'<path d="M5 16a4 4 0 0 1 0-8 7 7 0 0 1 14 0 4 4 0 0 1 0 8ZM12 12v10M8 22h8"/>',
+ anchor:'<circle cx="12" cy="5" r="3"/><path d="M12 8v14M8 11h8M2 14q10 15 20 0m-20 4v-4h4m12 0h4v4"/>',
+ tower:'<path d="M5 22h14M7 22l2-12V6h6v4l2 12M7 10h10M6 6l6-4 6 4ZM9 15h6M2 8L0 9M21 8l2 1"/>',
+ sprout:'<path d="M12 22v-9Q11 3 22 3q0 11-10 10Zm0 4Q2 17 2 7q10 0 10 10Z"/>',
+ star:'<path d="M12 1q1 10 10 11-9 1-10 11Q11 13 2 12 11 11 12 1ZM19 1v5m-2.5-2.5h5"/>',
+ drop:'<path d="M12 2Q5 11 5 15a7 7 0 0 0 14 0q0-4-7-13ZM9 15q0 2 2 3"/>',
+ cup:'<path d="M3 9h14v5a7 7 0 0 1-14 0ZM17 9h2q6 4-2 6M7 2v3m5-3v3M2 21h16"/>',
+ hammer:'<path d="M3 19l10-10 3 3L6 22ZM7 8l6-6 9 9-5 5-6-7Z"/>',
+ leaf:'<path d="M5 19C-3 6 13 7 21 2c0 10-1 20-16 17ZM3 22l12-12"/>',
+ home:'<path d="M2 11l10-9 10 9M5 9v12h14V9M10 21v-8h4v8"/>',
+ right:'<path d="M9 6l6 6-6 6"/>',back:'<path d="M20 12H4m7-7-7 7 7 7"/>',close:'<path d="M5 5l14 14M19 5 5 19"/>',
+ next:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+ refresh:'<path d="M3 10a9 9 0 0 1 17-3l1 3m-6 0h6V4M3 20v-6h6m-6 0a9 9 0 0 0 17 1"/>',
+ fav:'<path d="M12 2l3 6.3 7 1-5 5 .9 7-5.9-3.4-6.2 3.4 1-7-5-5 7-1Z"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',
+ down:'<path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/>',
+ chat:'<path d="M4 17a9.6 8.5 0 1 1 4 3L2 22ZM8 10h8m-8 4h5"/>',
+ spark:'<path d="M2 12h5l3-6 4 12 3-6h5"/>'
+}
+function icon(name,size=18,fill='none'){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="'+fill+'" stroke-linecap="round" stroke-linejoin="round">'+glyph[name]+'</svg>'}
+</script>
+<script>
+// 观察层只读状态。道路图把各处院门连到主路，按路程插值，不把人物直接穿过山崖或水面。
+function makeMap({select}){
+ const E=Isle,{sites,people,locations,families}=IsleData
+ const $=id=>document.getElementById(id),scene=$('scene'),map=$('map'),canvas=$('motion'),pins=$('pins'),ctx=canvas.getContext('2d')
+ const graph=[[758,514],[695,475],[661,403],[602,382],[576,341],[506,300],[490,221],[556,182],[524,135],[835,467],[897,407],[977,386],[1016,341],[1106,304],[1229,329],[1270,366],[1330,396],[1310,442],[1247,474],[1150,516],[1093,483],[1033,462],[1006,528],[966,589],[922,639],[768,643],[746,570],[612,647],[468,699],[529,596],[459,522],[460,416],[357,413],[270,454],[322,355],[395,534],[545,436],[608,311],[700,287],[806,293],[921,338],[826,542]]
+ const lanes=[[0,1,2,3,4,5,6,7,8],[0,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,0],[25,27,28,29,30,31,32,33,34],[30,35,33],[3,36,31],[4,37,38,39,40,11],[26,41,22],[16,15],[21,11],[27,29],[22,9]]
+ const weights=graph.map(()=>graph.map(()=>Infinity)),go=graph.map(()=>[])
+ function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+ for(const line of lanes)for(let i=1;i<line.length;i++){
+   const a=line[i-1],b=line[i];weights[a][b]=weights[b][a]=dist(graph[a],graph[b]);go[a][b]=b;go[b][a]=a
+ }
+ for(let k=0;k<graph.length;k++)for(let a=0;a<graph.length;a++)for(let b=0;b<graph.length;b++)
+   if(weights[a][k]+weights[k][b]<weights[a][b]){weights[a][b]=weights[a][k]+weights[k][b];go[a][b]=go[a][k]}
+ const routes={}
+ function route(src,dst){
+  const key=src+'-'+dst
+  if(routes[key])return routes[key]
+  const point=id=>[sites[id].x,sites[id].y],near=p=>graph.map(a=>dist(a,p)).reduce((min,d,i,list)=>d<list[min]?i:min,0)
+  let a=near(point(src)),b=near(point(dst))
+  const pts=[point(src),graph[a]]
+  while(a!==b&&pts.length<50){a=go[a][b];pts.push(graph[a])}
+  pts.push(point(dst))
+  let sum=0;const lengths=pts.map((p,i)=>i?(sum+=dist(p,pts[i-1])):0)
+  return routes[key]={pts,lengths,sum}
+ }
+ function where(p,a){
+  if(a.kind==='walk'){
+   const {pts,lengths,sum}=route(a.from,a.place),v=sum*a.progress
+   const i=Math.max(1,lengths.findIndex(l=>l>=v)),f=(v-lengths[i-1])/Math.max(.001,lengths[i]-lengths[i-1])
+   return pts[i-1].map((q,j)=>q+(pts[i][j]-q)*f)
+  }
+  const l=sites[a.place],r=6+E.rand(p.id,65)*20,ang=p.id*2.4
+  return [l.x+Math.cos(ang)*r,l.y+Math.sin(ang)*r*.6]
+ }
+ let W,H,sx,sy,x=0,y=0,z=1,dx=0,dy=0,mode=1,w=null,focus=null,tagList=[],down=null,moved=false,track=false,pts=[],daylight=0,wet=false,peopleOn=[],oldZoom=0
+ const pinAt={old:[767,438],port:[779,720],star:[461,187],farm:[266,450],lake:[1113,245],light:[1395,430],school:[744,257],tea:[588,598],craft:[961,534],clinic:[1082,413]}
+ function size(){
+  W=scene.clientWidth;H=scene.clientHeight
+  const r=Math.min(2,window.devicePixelRatio||1.5)
+  canvas.width=W*r;canvas.height=H*r;ctx.setTransform(r,0,0,r,0,0)
+  adjust()
+ }
+ function xy(a,b){return [x+a*sx,y+b*sy]}
+ function adjust(){
+  const base=Math.min(Math.max(W,1.29*H),W*1.045),height=Math.min(base*.83,Math.max(base/1.7,H*1.01))
+  const width=Math.max(base,Math.min(W*1.025,height*1.5))
+  sx=width*z/1536;sy=height*z/1024
+  const cropX=Math.max(0,(width*z-W)/2),cropY=Math.max(0,(height*z-H)/2)
+  dx=Math.max(-cropX,Math.min(cropX,dx));dy=Math.max(-cropY,Math.min(cropY,dy))
+  x=(W-width*z)/2+dx;y=(H-height*z)/2+dy
+  map.style.transform='translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'
+  $('seabed').style.backgroundImage='url("assets/'+(daylight>.55?'day':'dusk')+'.webp")'
+  $('seabed').style.backgroundSize=width+'px '+(height*12)+'px'
+  const level=z>=2.05?3:z>=1.32?2:1
+  if(oldZoom!==level){oldZoom=level;labels()}
+  placeLabels()
+ }
+ function labels(){
+  pins.innerHTML='';tagList=[]
+  const list=mode===0?[]:locations.slice(0,oldZoom>1?10:6)
+  if(mode&&oldZoom>=3)list.push(...families)
+  if(focus?.type==='site'&&!list.find(i=>i.id===focus.id))list.push(sites[focus.id])
+  for(const l of list){
+   const b=document.createElement('button'),home=l.id.startsWith('h'),spot=focus?.type==='site'&&focus.id===l.id
+   b.className='mapTag'+(home?' dwelling':'')+(spot?' active':'')
+   const text=home?l.house:l.name
+   b.innerHTML=icon(home?'home':l.icon,15)+text
+   b.setAttribute('aria-label',text)
+   b.onclick=()=>select('site',l.id)
+   pins.append(b)
+   tagList.push({b,pos:pinAt[l.id]||[l.x,l.y],spot})
+  }
+  if(focus?.type==='person'){
+   const b=document.createElement('button')
+   b.className='mapTag active tracking'
+   b.textContent=people[focus.id].name
+   b.onclick=()=>zoom(Math.max(z,2.25),null,null,point())
+   pins.appendChild(b);tagList.push({b,person:true,spot:true})
+  }
+  placeLabels()
+ }
+ const point=()=>focus?.type==='person'?where(people[focus.id],E.status(people[focus.id],E.minute(Date.now())+(Date.now()%60000)/60000)):[sites[focus.id].x,sites[focus.id].y]
+ function placeLabels(){
+  const used=[]
+  for(const item of [...tagList].sort((a,b)=>Number(b.spot)-Number(a.spot))){
+   const [px,py]=xy(...(item.person?point():item.pos)),b=item.b
+   let a=px,c=py,edge=W<650?39:50
+   if(z<1.4){a=Math.max(edge+4,Math.min(a,W-edge-4));c=Math.max(55,c)}
+   if(c<75&&a<75&&!item.spot)a=107
+   let hide=a<edge-5||a>W-edge+5||c<35||c>H+9
+   if(!item.spot)hide||=used.some(([u,v])=>Math.abs(a-u)<edge*2&&Math.abs(v-c)<42)
+   if(item.spot&&a>0&&a<W&&c>0&&c<H){a=Math.max(edge,Math.min(a,W-edge));c=Math.max(54,c);hide=false}
+   if(!hide)used.push([a,c])
+   b.hidden=hide
+   b.style.left=a+'px';b.style.top=c+'px'
+  }
+ }
+ function zoom(n,u=W/2,v=H/2,center=null){
+  const zz=Math.max(1,Math.min(3.8,n))
+  if(center){dx=(768-center[0])*sx*zz/z;dy=(512-center[1])*sy*zz/z}
+  else{dx=zz===1?0:dx*zz/z+(u-W/2)*(1-zz/z);dy=zz===1?0:dy*zz/z+(v-H/2)*(1-zz/z)}
+  z=zz;adjust()
+ }
+ function refresh(world,f,center=false){
+  w=world;focus=f;const t=w.t,hr=t%1440/60
+  daylight=Math.max(0,Math.min(1,(hr-5.7)/1.55,(19-hr)/1.8))
+  $('day').style.opacity=daylight
+  const weather=E.sky(t)
+  wet=weather.wet
+  map.style.filter='brightness('+(wet?.84:weather.type===2?.93:1)+')'
+  peopleOn=people.map(p=>({p,a:E.status(p,t)})).filter(o=>o.a.kind!=='sleep'&&!['home','meal'].includes(o.a.kind))
+  if(center){track=!!focus;if(focus)zoom(1.85,null,null,point());else zoom(1)}
+  labels();adjust()
+ }
+ const water=[[30,130,135,110],[695,43,90,35],[846,90,95,43],[1430,120,89,118],[796,896,175,124],[130,901,115,95],[1370,947,168,78],[491,974,160,43],[995,745,44,36],[692,745,53,38],[1099,233,99,27]]
+ const dots=Array.from({length:300},(_,i)=>{const [a,b,c,d]=water[i%water.length];return [a+Math.sin(i*37.5)*c*E.rand(i,9),b+Math.cos(i*9.2)*d*E.rand(i,8),E.rand(i,71)]})
+ const lanterns=[[745,496],[692,465],[815,503],[872,470],[952,621],[906,629],[839,636],[626,630],[584,639],[779,676],[1065,429],[516,307],[530,191],[1431,294],[449,82],[1182,309],[296,318],[460,427],[535,398],[1136,402],[1072,470],[439,759],[1074,752],[970,539],[923,351],[754,270],[689,550],[607,502],[866,510],[421,679],[368,465],[326,321],[565,479],[658,403]]
+ function glow(a,b,r,alpha){
+  const g=ctx.createRadialGradient(a,b,0,a,b,r)
+  g.addColorStop(0,'rgba(255,245,169,'+alpha+')');g.addColorStop(.26,'rgba(255,187,59,'+alpha*.7+')');g.addColorStop(1,'rgba(255,144,25,0)')
+  ctx.fillStyle=g;ctx.fillRect(a-r,b-r,2*r,2*r)
+ }
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+ let prev=-1,trackedAt=0
+ function frame(now){
+  requestAnimationFrame(frame)
+  if(!w||document.hidden||now-prev<(calm?180:50))return
+  prev=now;const t=calm?1:now*.001
+  if(focus?.type==='person'&&now-trackedAt>500){if(track)zoom(z,null,null,point());else placeLabels();trackedAt=now}
+  ctx.clearRect(0,0,W,H);ctx.save();ctx.translate(x,y);ctx.scale(sx,sy)
+  if(daylight<1){
+    const u=t*.28
+    const angle=Math.sin(u)*1.4+.45
+    ctx.save();ctx.translate(1431,291);ctx.rotate(angle-Math.PI/2)
+    const beam=ctx.createLinearGradient(0,0,470,0);beam.addColorStop(0,'rgba(255,245,173,'+.37*(1-daylight)+')');beam.addColorStop(1,'rgba(214,237,255,0)')
+    ctx.fillStyle=beam;ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(470,-59);ctx.lineTo(470,59);ctx.lineTo(0,5);ctx.fill();ctx.restore()
+    lanterns.forEach(([a,b],i)=>glow(a,b,(i===13?56:14+6*Math.sin(t+i))*(1-daylight),.5+.28*Math.sin(i+t*1.95)))
+  }
+  ctx.lineWidth=1.7
+  dots.forEach(([a,b,k])=>{
+   const r=Math.sin(k*310+t*1.42)
+   if(r<0)return
+   ctx.strokeStyle='rgba(210,245,255,'+(.53*r)+')';ctx.beginPath();ctx.moveTo(a+r*5,b);ctx.lineTo(a+r*5+11*k,b-r);ctx.stroke()
+  })
+  if(daylight>.35)for(let j=0;j<6;j++){
+    const a=(t*18+19*j+2500)%1870-110,b=153+Math.sin(a*.006)*72+Math.cos(4*j)*25,h=4*Math.sin(j*2+t*4)
+    ctx.strokeStyle='#fffdf4';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(a-9,b+h);ctx.quadraticCurveTo(a-4,b-4,a,b+1);ctx.quadraticCurveTo(a+4,b-4,a+9,b+h);ctx.stroke()
+  }
+  ctx.restore();pts=[]
+  const virtual=E.minute()+(Date.now()%60000)/60000
+  for(const {p,a} of peopleOn){
+    const walking=a.kind==='walk',selected=focus?.type==='person'&&focus.id===p.id
+    if(z<1.31&&!walking&&!selected)continue
+    const [u,v]=xy(...where(p,walking?E.status(p,virtual):a))
+    if(u<0||u>W||v<0||v>H)continue
+    const r=selected?5:z>2?4.3:3.2
+    ctx.fillStyle='#102538';ctx.beginPath();ctx.arc(u,v,r+1.6,0,Math.PI*2);ctx.fill()
+    ctx.fillStyle=selected?'#ffdb84':walking?'#fff3c0':'#9cebd0'
+    ctx.beginPath();ctx.arc(u,v,r,0,Math.PI*2);ctx.fill()
+    pts.push([u,v,p.id])
+  }
+  if(wet&&!calm){
+    ctx.strokeStyle='rgba(205,235,255,.35)';ctx.lineWidth=1;ctx.beginPath()
+    for(let i=0;i<W*.42;i++){const a=(E.rand(i,41)*W+t*33)%W,b=(E.rand(i,64)*H+t*282)%H;ctx.moveTo(a,b);ctx.lineTo(a+1.9,b+12)}
+    ctx.stroke()
+  }
+ }
+ const touches=new Map()
+ let lastGap=0
+ function gap(){const [a,b]=touches.values();return dist(a,b)}
+ scene.addEventListener('wheel',e=>{if(e.target.closest('button'))return;e.preventDefault();const b=scene.getBoundingClientRect();track=false;zoom(z*Math.exp(-e.deltaY*.0018),e.clientX-b.left,e.clientY-b.top)},{passive:false})
+ scene.onpointerdown=e=>{
+  if(e.target.closest('button'))return
+  scene.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY])
+  if(touches.size===2){lastGap=gap();moved=true;return}
+  down=[e.clientX,e.clientY,dx,dy];moved=false
+ }
+ scene.onpointermove=e=>{
+  if(!touches.has(e.pointerId))return
+  touches.set(e.pointerId,[e.clientX,e.clientY])
+  if(touches.size===2){let d=gap();if(lastGap)zoom(z*d/lastGap);lastGap=d;track=false;return}
+  if(!down||touches.size>1)return
+  const a=e.clientX-down[0],b=e.clientY-down[1]
+  if(Math.hypot(a,b)>4||moved){moved=true;track=false;dx=down[2]+a;dy=down[3]+b;adjust()}
+ }
+ scene.onpointercancel=e=>{touches.delete(e.pointerId);down=null}
+ scene.onpointerup=e=>{
+  touches.delete(e.pointerId)
+  if(down&&!moved&&!e.target.closest('button')){
+    const b=scene.getBoundingClientRect(),p=[e.clientX-b.left,e.clientY-b.top]
+    const match=pts.filter(a=>dist(a,p)<11).sort((a,b)=>dist(a,p)-dist(b,p))[0]
+    if(match)select('person',match[2])
+    else{
+     const hit=[...locations,...families].map(l=>[dist(p,xy(l.x,l.y-18)),l.id]).sort((a,b)=>a[0]-b[0])[0]
+     if(hit[0]<Math.max(16,sx*42))select('site',hit[1])
+    }
+  }
+  down=null
+ }
+ for(const [id,g,fn] of [['plus','plus',()=>zoom(z*1.32)],['minus','minus',()=>zoom(z/1.32)],['home','target',()=>{track=false;zoom(1)}],['tags','layer',()=>{mode=1-mode;$('tags').setAttribute('aria-pressed',!!mode);labels()}]]){
+   $(id).innerHTML=icon(g,20);$(id).onclick=fn
+ }
+ $('tags').setAttribute('aria-pressed','true')
+ new ResizeObserver(size).observe(scene);size();requestAnimationFrame(frame)
+ return {refresh,locate(){if(focus){track=true;zoom(2.45,null,null,point())}},reset(){track=false;zoom(1)}}
+}
+</script>
+<script>
+(function(){
+'use strict'
+const E=Isle,{people:P,families:F,locations,sites:S,chronicles}=IsleData
+const $=id=>document.getElementById(id)
+const reader=$('reader'),dialog=$('dialog')
+// 只有本机版由 Node 提供 API。公开观察页和独立文件使用同一套确定性规则。
+const server=location.origin==='http://127.0.0.1:41726'
+const daysCache=new Map()
+let w,tab='live',stack=[],sub='life',listMode='所有',query='',journalFilter='全部',featured=null,eventsFilter='全部',historyTab='today',alertTimer,connected=false,latest=null,updating=false
+let favourites=[]
+try{favourites=JSON.parse(localStorage.getItem('huiyu.fav')||'[]')}catch{}
+const fav=id=>favourites.includes(id)
+const avatars=(id,size=44)=>'<span aria-hidden="true" class="avatar" style="width:'+size+'px;height:'+size+'px;background-image:url(assets/'+Math.floor(id/25)+'.webp);background-position:'+(id%5)*25+'% '+(Math.floor(id/5)%5)*25+'%"></span>'
+const arrow=icon('right',16)
+const chars='日一二三四五六'
+const cnDate=t=>E.stamp(t).split('-').map(Number).join('.')
+const dayOf=t=>Math.floor(t/1440)
+const ago=t=>(dayOf(t)===dayOf(w.t)?'':dayOf(t)===dayOf(w.t)-1?'昨日 ':E.stamp(t).slice(5)+' ')+E.time(t)
+const job=p=>E.age(p,w.t)+' 岁 · '+p.job
+function note(text){
+ const b=$('toast');b.hidden=false;b.textContent=text
+ clearTimeout(alertTimer);alertTimer=setTimeout(()=>b.hidden=true,2200)
+}
+function toggle(id){
+ favourites=fav(id)?favourites.filter(i=>i!==id):[...favourites,id]
+ try{localStorage.setItem('huiyu.fav',JSON.stringify(favourites))}catch{}
+ note(fav(id)?'已关注 '+P[id].name:'已取消关注');render(true)
+}
+const btn=(k,id,html,cls='',title='')=>'<button class="'+cls+'" data-k="'+k+'" data-id="'+id+'"'+(title?' title="'+title+'" aria-label="'+title+'"':'')+'>'+html+'</button>'
+const star=id=>btn('fav',id,icon('fav',19,fav(id)?'currentColor':'none'),'circle heart '+(fav(id)?'saved':''),fav(id)?'取消关注':'关注岛民')
+const section=(title,action='')=>'<div class="section"><h3>'+title+'</h3>'+action+'</div>'
+const tip=(s)=>'<div class="hint">'+s+'</div>'
+const bar=(v,max)=>'<div class="line"><i style="width:'+Math.min(100,v/max*100)+'%"></i></div>'
+const chips=(list,key,active)=>'<div class="chips">'+list.map(x=>btn(key,x,x,x===active?'sel':'')).join('')+'</div>'
+const top=()=>stack.at(-1)
+const detail=()=>['site','person'].includes(top()?.type)?top():null
+const mapView=makeMap({select:(type,id)=>visit(type,id)})
+function visit(type,id){
+ if(top()?.id===id&&top()?.type===type){mapView.locate();return}
+ if(type==='journal')journalFilter='全部'
+ stack.push({type,id,sub:'life',offset:0});sub='life'
+ render(false,true)
+}
+function back(){
+ stack.pop();sub=top()?.sub||'life';render(false,true)
+}
+function active(){
+ return P.filter(p=>E.status(p,w.t).kind!=='sleep')
+}
+function at(place){
+ return P.filter(p=>{const s=E.status(p,w.t);return s.kind!=='walk'&&s.place===place})
+}
+function label(status){
+ return (status.kind==='walk'?'前往':'')+S[status.place].name
+}
+function resident(p,explain='',withStar=true){
+ const a=E.status(p,w.t)
+ return '<div class="resident">'+btn('person',p.id,avatars(p.id)+'<span class="col"><strong>'+p.name+'</strong> <small>'+(explain||job(p))+'</small><span class="brief">'+(a.kind==='sleep'?'安睡中':label(a))+' · '+(a.kind==='sleep'?S[p.home].name:a.act)+'</span></span>','reslink')+(withStar?star(p.id):arrow)+'</div>'
+}
+function showAll(){
+ const group=P.filter(p=>{
+  const a=E.status(p,w.t)
+  return (listMode==='所有'||listMode==='已关注'&&fav(p.id)||listMode==='清醒'&&a.kind!=='sleep'||listMode==='当值'&&a.kind==='work'||listMode==='安睡'&&a.kind==='sleep')&&[p.name,p.job,S[p.home].name,S[a.place].name,p.traits.join(' ')].some(v=>v.includes(query.trim()))
+ })
+ group.sort((a,b)=>Number(fav(b.id))-Number(fav(a.id))||a.family-b.family)
+ const count=$('amount');if(count)count.textContent=group.length
+ return group.map(p=>resident(p)).join('')||tip(listMode==='已关注'?'点岛民名字旁的星标，就能在这里找到他们。':'没有符合条件的岛民。')
+}
+function roster(){
+ return '<div class="pad">'+section('岛民名册','<small><span id="amount">100</span> / 100 人</small>')+
+ '<label class="search">'+icon('search')+'<input id="find" type="search" autocomplete="off" placeholder="搜索姓名、职业、住处" aria-label="搜索岛民"></label>'+
+ chips(['所有','已关注','清醒','当值','安睡'],'filter',listMode)+'<div id="rows"></div></div>'
+}
+function hero(){
+ const awake=active().filter(p=>p.job!=='幼童')
+ if(!awake.some(p=>p.id===featured))featured=awake.find(p=>fav(p.id))?.id??awake.find(p=>[25,31,30].includes(p.id))?.id??awake[0]?.id??0
+ const p=P[featured],a=E.status(p,w.t)
+ const tag=a.kind==='work'?'当值中':a.kind==='walk'?'在路上':'清醒中'
+ return '<div class="focusHeader"><span class="eyebrow">'+icon('eye',17)+'观察一人</span>'+btn('shuffle',0,icon('refresh',14)+'换一位','link')+'</div><article class="hero">'+
+ '<div class="personLead">'+btn('person',p.id,avatars(p.id,64)+'<div><h2>'+p.name+'</h2><small>'+job(p)+'</small></div>','reslink')+star(p.id)+'</div>'+
+ btn('person',p.id,'<div class="briefline"><span>'+icon('pin',14)+label(a)+'</span><i></i>'+tag+'</div><div class="doing">'+a.act+' '+arrow+'</div>','inspect')+'</article>'
+}
+const eventColor=e=>e.dialog?'dialogue':['共建','落成','收成','公仓'].includes(e.type)?'works':''
+function lineOf(e){
+ const d=eventColor(e)
+ const text=e.who.reduce((s,id)=>s.replace(P[id].name,'<em>'+P[id].name+'</em>'),e.text)
+ return btn('event',e.id,'<time>'+ago(e.t)+'</time><i></i><div><label>'+icon(e.dialog?'chat':S[e.place].icon,14)+S[e.place].name+'<span>'+e.type+'</span></label><p>'+text+'</p></div>','entry '+d)
+}
+function feed(events,limit=20){
+ return '<div class="timeline">'+events.slice(0,limit).map(lineOf).join('')+'</div>'+(events.length?'':tip('这段时间还没有留下记录。'))
+}
+function live(){
+ const group=active().length
+ const feedRows=w.events.filter(e=>eventsFilter==='全部'||eventsFilter==='交谈'&&e.dialog||eventsFilter==='关注'&&e.who.some(fav))
+ return '<div class="pad"><div class="population">'+btn('tab','people',icon('users',17)+'<b>100</b> 岛民 '+arrow,'link')+'<span><i class="led"></i>'+group+' 清醒</span><span>'+icon('moon',14)+(100-group)+' 安睡</span></div>'+
+ hero()+section('岛上见闻','<select aria-label="筛选见闻" id="eventFilter">'+['全部','交谈','关注'].map(i=>'<option '+(eventsFilter===i?'selected':'')+'>'+i+'</option>').join('')+'</select>')+
+ feed(feedRows,25)+btn('journal',0,'按日期查阅 '+arrow,'wide')+'</div>'
+}
+function familyPage(p){
+ const f=F[p.family]
+ const gen=['长辈','中辈','晚辈']
+ return '<div class="story"><div class="eyebrow">'+icon('home')+f.house+' · '+f.surname+'家</div><h3>'+f.item+'</h3><p>'+f.history+'</p></div>'+
+ '<div class="familyTree">'+gen.map((n,i)=>'<section><label>'+n+'</label><div>'+f.members.filter(a=>P[a].g===i).map(a=>btn('person',a,avatars(a,41)+'<strong>'+P[a].name+'</strong><small>'+(a===p.id?'本人':p.kin.find(k=>k.id===a)?.label||'亲属')+'</small>',a===p.id?'self':'')).join('')+'</div></section>').join('')+'</div>'+
+ section('相识的人')+peopleLinks(p)
+}
+function peopleLinks(p){
+ const u=P.filter(q=>q.id!==p.id&&q.family!==p.family).map(q=>({q,...E.relation(w,p.id,q.id)})).filter(r=>r.n||r.q.id===p.friend||r.q.friend===p.id||p.mentor===r.q.id).sort((a,b)=>b.bond-a.bond)
+ return u.slice(0,10).map(({q,bond,n})=>resident(q,(p.mentor===q.id?'前辈':bond>=65?'好友':bond<34?'有隔阂':'相识')+' · 留下 '+n+' 段对话',false)).join('')
+}
+function person(id){
+ const p=P[id],a=E.status(p,w.t),notes=w.notes[id],f=F[p.family],birthday=p.dob.join('.')
+ const s='<div class="pad">'+head('岛民档案')+'<div class="profile"><div class="personLead">'+avatars(id,80)+'<div><h2>'+p.name+'</h2><small>'+job(p)+' · '+p.sex+'</small></div>'+star(id)+'</div>'+
+ btn('locate',id,icon('target',16)+label(a)+' · '+a.act,'locate')+
+ '<div class="traits">'+[...p.traits,p.night?'值夜班':p.g===0?'长辈':'洄屿出生'].map(x=>'<span>'+x+'</span>').join('')+'</div></div>'+
+ chips(['近况','亲友','记忆'],'sub',sub==='life'?'近况':sub)
+ if(sub==='亲友')return s+familyPage(p)+'</div>'
+ if(sub==='记忆'){
+  const stories=Object.keys(w.lore[id]).map(Number).sort((a,b)=>w.lore[id][b].t-w.lore[id][a].t)
+  return s+section('听过的家族旧事','<small>'+stories.length+' / 20 户</small>')+stories.map(k=>btn('lore',k+'-'+id,icon('book',16)+'<span>'+F[k].house+' · '+F[k].item+'</span>'+arrow,'oral')).join('')+section('亲历片段')+feed(notes)+'</div>'
+ }
+ const today=E.plan(p,dayOf(w.t)).filter(l=>l[0]<=w.t%1440).reverse()
+ return s+'<div class="bio"><p>生于 '+birthday+'，住在'+S[p.home].name+'。平时喜欢'+p.hobby+'。</p>'+
+ btn('site',p.home,icon('home',15)+f.house+' · 同住 '+f.members.length+' 人 '+arrow,'link')+'</div>'+
+ section('今天的足迹')+'<div class="agenda">'+today.map((m,i)=>btn('site',m[1],'<time>'+E.time(m[0])+'</time><span>'+(i===0?a.act:m[2])+'<small>'+S[m[1]].name+'</small></span>',i===0?'now':'')).join('')+'</div>'+
+ section('最近见闻')+feed(notes,4)+'</div>'
+}
+function head(t){return '<div class="backrow">'+btn('back',0,icon('back',19)+'返回','link')+'<small>'+t+'</small></div>'}
+function site(id){
+ const l=S[id],here=at(id)
+ const family=l.members?section('住在这里')+l.members.map(a=>resident(P[a],job(P[a]),false)).join(''):''
+ return '<div class="pad">'+head('地志')+'<div class="story place"><h2>'+icon(l.icon,23)+l.name+'</h2><p>'+l.story+'</p>'+btn('locate',id,icon('target',16)+'定位','link')+'</div>'+
+ section('此刻在这里','<small>'+here.length+' 人</small>')+(here.length?here.map(p=>resident(p)).join(''):tip('这里暂时没有人。'))+family+section('此地见闻')+feed(w.events.filter(e=>e.place===id),8)+'</div>'
+}
+function diaryDay(day){
+ const n=day*1440
+ let items=w.events.filter(e=>dayOf(e.t)===day)
+ if(daysCache.has(day))return daysCache.get(day)
+ if(w.events.at(-1)?.t>n&&n>=E.epoch){
+   const ev=[];E.run(E.empty(),Math.min(w.t,n+1439),e=>{if(e.t>=n)ev.push(e)});items=ev.reverse();if(day<dayOf(w.t))daysCache.set(day,items)
+ }
+ return items
+}
+async function loadDay(d){
+  if(!connected||d>=dayOf(w.t)||daysCache.has(d))return
+  const target=top()
+  try{
+   const res=await fetch('/api/day?d='+d)
+   if(!res.ok)throw Error()
+   daysCache.set(d,await res.json())
+  }catch{daysCache.set(d,diaryDay(d))}
+  if(target===top())render()
+}
+function dailySummary(items){
+ const count=ty=>items.filter(e=>e.type===ty).length
+ const daysActions=items.filter(e=>e.dialog)
+ const clans=items.filter(e=>e.trail).sort((a,b)=>b.trail.chain.length-a.trail.chain.length)
+ const chosen=['落成','追问','生日','和解','收成','争执','交谈','共建','当值','天候'].map(type=>items.find(e=>e.type===type)).find(Boolean)
+ const intro=daysActions.length+' 场交谈，'+count('口述')+' 次旧事传讲，'+count('共建')+' 次合力施工。'
+ return '<div class="story digest"><div class="eyebrow">'+icon('book',16)+'当日摘记</div>'+
+ (chosen?btn('event',chosen.id,chosen.text+arrow,'headline'):'')+'<p>'+intro+'</p>'+
+ (clans[0]?btn('event',clans[0].id,icon('chat',14)+F[clans[0].trail.k].house+'的旧事，传到了第 '+clans[0].trail.chain.length+' 个人'+arrow,'link'):'')+'</div>'
+}
+function journal(){
+ const d=dayOf(w.t)-top().offset,n=d*1440
+ if(connected&&top().offset>0&&!daysCache.has(d)){loadDay(d);return '<div class="pad">'+head('岛屿日录')+tip('正在翻阅旧册…')+'</div>'}
+ const items=diaryDay(d)
+ const group=items.filter(e=>journalFilter==='全部'||journalFilter==='交谈'&&e.dialog||journalFilter==='旧事'&&e.trail||journalFilter==='大事'&&['落成','追问','和解','争执','生日','收成'].includes(e.type)||journalFilter==='关注'&&e.who.some(fav))
+ return '<div class="pad">'+head('岛屿日录')+
+ '<div class="calendar">'+(n>E.epoch?btn('prev',1,icon('back'),'circle','前一天'):'<i></i>')+'<input type="date" id="dateInput" aria-label="日录日期" min="'+E.stamp(E.epoch)+'" max="'+E.stamp(w.t)+'" value="'+E.stamp(n)+'">'+(top().offset>0?btn('prev',-1,icon('next'),'circle','后一天'):'<i></i>')+'</div>'+
+ tip((n<E.launch?'开岛前推演 · ':'')+items.length+' 条记录')+dailySummary(items)+chips(['全部','交谈','旧事','大事','关注'],'journalFilter',journalFilter)+
+ feed(group,400)+'</div>'
+}
+function archive(){
+ const project=E.projects[w.project%E.projects.length]
+ let s='<div class="pad">'+section('洄屿岛志',btn('journal',0,icon('book',16)+'日录','link'))+chips(['岛况','沿革','家谱'],'islandTab',historyTab==='today'?'岛况':historyTab)
+ if(historyTab==='沿革')return s+'<div class="chronicle">'+chronicles.map(([year,name,story])=>'<article><time>'+year+'</time><h3>'+name+'</h3><p>'+story+'</p></article>').join('')+
+ '<article><time>2026.12.15 — 16</time><h3>开岛前两日</h3><p>根据各家作息和当日天候推演的两天往事，作为初始记忆保留。</p></article>'+
+ w.completed.slice().reverse().map(([name,t])=>'<article><time>'+cnDate(t)+'</time><h3>'+name+'</h3><p>邻里合力完成。</p></article>').join('')+'</div></div>'
+ if(historyTab==='家谱')return s+tip('二十户人家，三代岛民。点选宅院可查看住户。')+F.map(f=>btn('site',f.id,'<div><strong>'+f.house+'</strong><small>'+f.surname+'家 · '+f.members.length+' 人</small></div><span class="pile">'+f.members.map(id=>avatars(id,31)).join('')+'</span>'+arrow,'house')).join('')+'</div>'
+ return s+'<div class="story"><div class="eyebrow">'+icon('hammer',16)+'合力共建</div><h3>'+project[0]+'</h3><p>'+project[3]+'</p>'+bar(w.done,project[2])+btn('site',project[1],w.done+' / '+project[2]+' 道工序 · '+S[project[1]].name+arrow,'link')+'</div>'+
+ section('公仓存量')+['口粮','淡水','木料'].map((v,i)=>'<div class="stock"><span>'+v+'</span>'+bar(w.stock[i],[1600,2200,550][i])+'<strong>'+w.stock[i]+[' 份',' 桶',' 份'][i]+'</strong></div>').join('')+
+ section('岛上各处')+'<div class="placegrid">'+locations.map(l=>btn('site',l.id,icon(l.icon,16)+l.name+'<small>'+at(l.id).length+'</small>')).join('')+'</div>'+
+ section('最早的记录')+feed(Object.values(w.first).filter(e=>['口述','追问','和解','生日','落成'].includes(e.type)).reverse(),5)+
+ section('记录存档')+tip((connected?'本机服务 · 自动归档':'本地推演 · 再次打开时按实时时间续算')+'<br>从 2026.12.15 至今，共记录 '+w.stats.encounters+' 次交谈。')+btn('download',0,icon('down')+'导出当前快照','wide')+'</div>'
+}
+function modal(body){
+ $('dialogBody').innerHTML='<div class="dismiss">'+btn('dismiss',0,icon('close'),'circle','关闭')+'</div>'+body
+ if(!dialog.open)dialog.showModal()
+}
+function trail(chain){
+ return '<div class="trail">'+chain.map(id=>btn('person',id,avatars(id,32)+P[id].name)).join(icon('next',13))+'</div>'
+}
+function seeStory(ref){
+ const [k,id]=ref.split('-').map(Number),l=w.lore[id][k]
+ modal('<div class="eyebrow">家族口述 · '+F[k].house+'</div><h2>'+F[k].item+'</h2><p>'+F[k].history+'</p><h3>传讲路径</h3>'+trail(l.chain)+tip(l.chain.length===1?'自幼熟知的本家故事':cnDate(l.t)+' '+E.time(l.t)+' · '+P[id].name+'第一次听见这个故事。'))
+}
+function seeEvent(id){
+ let e=w.events.find(e=>e.id===id)
+ if(!e)e=w.notes.flat().find(e=>e.id===id)
+ if(!e)e=Object.values(w.first).find(x=>x.id===id)
+ if(!e)e=diaryDay(dayOf(Number(id.split('-')[0]))).find(e=>e.id===id)
+ if(!e)return
+ modal('<div class="eyebrow">'+icon(S[e.place].icon)+S[e.place].name+' · '+e.type+'</div><small>'+cnDate(e.t)+'　'+E.time(e.t)+(e.t<E.launch?'　开岛前推演':'')+'</small><h2>'+e.text+'</h2>'+
+ (e.dialog?e.dialog.map((line,i)=>'<div class="speech">'+avatars(e.who[i],40)+'<div><small>'+P[e.who[i]].name+'</small><p>'+line+'</p></div></div>').join('')+tip(e.change===0?'两人彼此熟悉。':'亲近度变化 '+(e.change>0?'+':'')+e.change):e.thought?'<blockquote>“'+e.thought+'”</blockquote>':'')+
+ (e.trail?'<h3>传讲路径</h3>'+trail(e.trail.chain):'')+'<div class="jump">'+e.who.map(p=>btn('person',p,P[p].name+arrow,'link')).join('')+btn('site',e.place,icon('pin',15)+S[e.place].name,'link')+'</div>')
+}
+function guide(){
+ modal('<div class="eyebrow">'+icon('eye')+'观察说明</div><h2>洄屿 · 一座与世隔绝的岛</h2><p>二十户人家，三代同岛。你可以听见他们说了什么，但他们无法感知你的注视。</p><h3>看见一个人</h3><p>轻点地名、屋舍或岛民姓名。滚轮或双指缩放，放大后可拖动画面。浅绿色圆点是活动中的岛民，浅黄色是路上的人。点击星标可关注，见闻里可以只看关注的人。</p><h3>时间与记录</h3><p>时间与北京时间同步，无法快进。潮汐、天气和生活由本地规则模拟。每五分钟左右，岛志选记一件事。2026 年 12 月 15 日和 16 日为开场推演。更早的历史为虚构口述。</p><h3>当前版本</h3><p>没有连接 AI。对话、感想和追问来自预写素材，事件由情境选择。'+(connected?'本机服务已连接，浏览器关闭后仍可写入岛志。':'独立页面按固定种子和当前时间重建岛况。关闭后，下次会补算这段时间。')+'</p>')
+}
+function render(keep=false,center=false){
+ if(!w)return
+ const y=keep?reader.scrollTop:0
+ const info=top()
+ $('tabs').innerHTML=[['live','pulse','此刻'],['people','users','岛民'],['history','book','岛志']].map(([k,i,n])=>btn('tab',k,icon(i,18)+n,k===tab?'selected':'')).join('')
+ reader.innerHTML=info?(info.type==='person'?person(info.id):info.type==='site'?site(info.id):journal()):tab==='people'?roster():tab==='history'?archive():live()
+ if($('find')){$('find').value=query;$('rows').innerHTML=showAll();$('find').oninput=e=>{query=e.target.value;$('rows').innerHTML=showAll()}}
+ if($('dateInput'))$('dateInput').onchange=e=>{
+  const d=Math.floor(e.currentTarget.valueAsNumber/86400000)
+  if(Number.isFinite(d)&&d>=dayOf(E.epoch)&&d<=dayOf(w.t)){top().offset=dayOf(w.t)-d;render()}
+ }
+ if($('eventFilter'))$('eventFilter').onchange=e=>{eventsFilter=e.target.value;render(true)}
+ reader.scrollTop=y
+ mapView.refresh(w,detail(),center)
+ $('follow').hidden=!detail()
+ if(detail())$('follow').innerHTML=icon('target',15)+(info.type==='person'?P[info.id].name:S[info.id].name)+icon('close',14)
+}
+function download(){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({title:'洄屿',source:connected?'sqlite':'local',date:E.stamp(w.t),people:P,families:F,state:w})],{type:'application/json'}))
+ a.download='洄屿-'+E.stamp(w.t)+'-'+E.time(w.t).replace(':','')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-k]');if(!b)return
+ const {k,id}=b.dataset
+ if(dialog.open)dialog.close()
+ if(k==='person'||k==='site'||k==='journal')visit(k,k==='person'?Number(id):id)
+ else if(k==='tab'){tab=id;stack=[];render(false,true)}
+ else if(k==='back')back()
+ else if(k==='fav')toggle(Number(id))
+ else if(k==='event')seeEvent(id)
+ else if(k==='lore')seeStory(id)
+ else if(k==='locate')mapView.locate()
+ else if(k==='prev'){top().offset+=Number(id);render()}
+ else if(k==='sub'){top().sub=sub=id;render()}
+ else if(k==='filter'){listMode=id;render()}
+ else if(k==='journalFilter'){journalFilter=id;render()}
+ else if(k==='islandTab'){historyTab=id;render()}
+ else if(k==='download')download()
+ else if(k==='shuffle'){
+  const choices=active().filter(p=>p.id!==featured&&p.job!=='幼童')
+  featured=choices[Math.floor(Math.random()*choices.length)]?.id??0;render(true)
+ }
+})
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open&&stack.length)back()})
+$('follow').onclick=back
+$('guide').innerHTML=icon('info',20);$('guide').onclick=guide
+$('expand').innerHTML=icon('expand',19)
+$('expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{note('当前浏览器不支持全屏显示')}}
+document.onfullscreenchange=()=>{$('expand').innerHTML=icon(document.fullscreenElement?'exit':'expand',19);$('expand').title=document.fullscreenElement?'退出全屏':'全屏'}
+let ac=null
+$('sound').innerHTML=icon('mute',20)
+$('sound').onclick=async()=>{
+ try{
+ if(!ac){
+  ac=new AudioContext()
+  const buffer=ac.createBuffer(1,ac.sampleRate*8,ac.sampleRate),data=buffer.getChannelData(0)
+  let prev=0
+  for(let i=0;i<data.length;i++){prev=.88*prev+.12*(Math.random()*2-1);data[i]=prev}
+  for(let i=0;i<2;i++){
+   const src=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter(),lfo=ac.createOscillator(),amp=ac.createGain()
+   src.buffer=buffer;src.loop=true;src.playbackRate.value=i?1.3:.58
+   f.type='lowpass';f.frequency.value=i?1850:540
+   lfo.frequency.value=i?.11:.069;g.gain.value=i?.084:.16;amp.gain.value=g.gain.value*.74
+   lfo.connect(amp).connect(g.gain);lfo.start();src.connect(f).connect(g).connect(ac.destination);src.start()
+  }
+  await ac.resume()
+ }else if(ac.state==='running')await ac.suspend();else await ac.resume()
+ const on=ac.state==='running'
+ $('sound').innerHTML=icon(on?'volume':'mute',20);$('sound').title=on?'关闭海浪声':'开启海浪声';$('sound').setAttribute('aria-label',$('sound').title)
+ }catch{note('浏览器未能开启海浪声')}
+}
+function header(t){
+ const date=new Date(t*60000),h=date.getUTCHours(),sky=E.sky(t),a=E.tide(t)
+ $('today').textContent=(date.getUTCMonth()+1)+'月'+date.getUTCDate()+'日　周'+chars[date.getUTCDay()]
+ $('climate').innerHTML=icon(sky.wet?'rain':sky.type?'cloud':h<6||h>=18?'moon':'sun',20)+sky.name+'　'+sky.temp+'°C'
+ const path=Array.from({length:75},(_,i)=>(i?'L':'M')+i*2+','+(28-E.tide(t+(i-37)*10).level*8)).join('')
+ const yy=28-a.level*8
+ $('tides').innerHTML='<div>'+icon('waves',18)+(a.rising?'涨潮':'退潮')+'<b>'+a.level.toFixed(2)+' m</b></div><svg width="148" height="34" viewBox="0 0 148 34"><path d="'+path+'V34H0Z" fill="#83dde2" opacity=".12"/><path d="'+path+'" fill="none" stroke="#91e3e2" stroke-width="1.5"/><path d="M74 0V34" stroke="#fff9" stroke-dasharray="2 3"/><circle r="3.3" cx="74" cy="'+yy+'" fill="#ffda94"/></svg>'
+}
+async function update(){
+ let t=E.minute()
+ $('clock').innerHTML=E.time(t)+'<small>:'+String(new Date().getSeconds()).padStart(2,'0')+'</small>'
+ if(t===latest||updating)return
+ updating=true
+ try{
+  header(t)
+  if(server){
+   try{
+    const r=await fetch('/api/world',{cache:'no-store',signal:AbortSignal.timeout(3500)})
+    if(!r.ok)throw Error()
+    w=await r.json();connected=true
+   }catch{connected=false}
+  }
+  if(!connected){
+   if(!w)try{const snap=JSON.parse(localStorage.getItem('huiyu.state.2'));if(snap?.version===2&&snap.t<=t)w=snap}catch{}
+   w=E.run(w||E.empty(),t)
+   try{localStorage.setItem('huiyu.state.2',JSON.stringify(w))}catch{}
+  }
+  $('live').title=connected?'东八区 1∶1 · 本机服务运行中':'东八区 1∶1 · 本地推演'
+  if(top()?.type==='journal'&&top().offset>0&&latest&&dayOf(t)>dayOf(latest))top().offset+=dayOf(t)-dayOf(latest)
+  latest=t
+  if(['find','eventFilter','dateInput'].includes(document.activeElement?.id))mapView.refresh(w,detail())
+  else render(true)
+ }finally{updating=false}
+}
+update();setInterval(update,1000);document.onvisibilitychange=()=>{if(!document.hidden)update()}
+})()
+</script>
+</body>
+</html>
