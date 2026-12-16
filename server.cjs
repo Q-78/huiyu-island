@@ -6,7 +6,7 @@ const {createReadStream,existsSync,mkdirSync,writeFileSync,readFileSync,unlinkSy
 const path=require('node:path')
 const E=require('./src/world.js')
 const port=41726,host='127.0.0.1',dir=path.resolve(__dirname,'data')
-const files=['洄屿.html','src/app.js','src/world.js','src/people.js','src/map.js','src/icons.js','src/style.css','assets/mark.svg','assets/day.png','assets/dusk.png',...[0,1,2,3].map(n=>'assets/'+n+'.png')]
+const files=['洄屿.html','src/app.js','src/life.js','src/world.js','src/people.js','src/map.js','src/icons.js','src/style.css','assets/mark.svg','assets/day.png','assets/dusk.png',...[0,1,2,3].map(n=>'assets/'+n+'.png')]
 const types={'.html':'text/html; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'}
 let w,db,state,insert,interval,encoded,archived,shutting=false
 function advance(){
@@ -62,7 +62,7 @@ server.listen(port,host,()=>{
  db.exec('PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY,t INTEGER,body TEXT); CREATE INDEX IF NOT EXISTS byTime ON events(t); CREATE TABLE IF NOT EXISTS saves(t INTEGER PRIMARY KEY, body TEXT)')
  const last=db.prepare('SELECT body FROM saves ORDER BY t DESC LIMIT 1').get()
  w=last?JSON.parse(last.body):E.empty()
- if(w.version!==E.empty().version)throw Error('世界版本不同，原有档案已保留。')
+ if(!E.compatible(w))throw Error('世界版本不同，原有档案已保留。')
  encoded=JSON.stringify(w)
  insert=db.prepare('INSERT INTO events VALUES (?,?,?)')
  // 每日一个存档槽。岛志事件单独完整保留。

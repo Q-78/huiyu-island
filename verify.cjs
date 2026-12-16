@@ -19,7 +19,7 @@ const observe=e=>{
  events.add(e.id);byType[e.type]=(byType[e.type]||0)+1
  assert.ok(S[e.place]&&e.text&&!e.text.includes('undefined'))
  if(e.dialog||e.type==='共建'||e.type==='落成')for(const i of e.who){
-  const s=E.status(P[i],e.t);assert.equal(s.place,e.place);assert.ok(!['sleep','walk'].includes(s.kind))
+  const s=E.status(P[i],e.t,a);assert.equal(s.place,e.place);assert.ok(!['sleep','walk'].includes(s.kind))
  }
  if(e.trail){
   assert.equal(P[e.trail.chain[0]].family,e.trail.k)

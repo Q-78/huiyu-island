@@ -69,12 +69,20 @@ function plan(p,day){
  }
  cache.set(key,a);return a
 }
-function status(p,t){
- const day=Math.floor(t/DAY),a=plan(p,day),m=t-day*DAY
+// 已经发生的行程优先于基础作息，地图、档案和相遇使用同一条轨迹。
+function itinerary(p,day,w){
+ const l=w?.life?.[p.id]
+ return l?.day===day?l.routine:plan(p,day)
+}
+function travel(from,to){
+ return from===to?0:Math.ceil(Math.hypot(S[from].x-S[to].x,S[from].y-S[to].y)/118)+2
+}
+function status(p,t,w){
+ const day=Math.floor(t/DAY),a=itinerary(p,day,w),m=t-day*DAY
  let i=a.length-1
  while(i>0&&a[i][0]>m)i--
  const [start,to,act,kind]=a[i],from=i?a[i-1][1]:to
- const duration=from===to?0:Math.ceil(Math.hypot(S[from].x-S[to].x,S[from].y-S[to].y)/118)+2
+ const duration=travel(from,to)
  const progress=duration?(m-start)/duration:1
  const moving=progress<1
  return {place:to,from,progress,kind:moving?'walk':kind,act:moving?'步行去'+S[to].name:act,since:day*DAY+start,duration}
@@ -179,7 +187,7 @@ function store(w,e,sink){
  if(!w.first[e.type])w.first[e.type]=e
  if(sink)sink(e)
 }
-function cycle(w,t,sink){
+function cycle(w,t,sink,trace,legacy=false){
  w.t=t
  const m=t%DAY,day=Math.floor(t/DAY)
  const record=(type,place,who,text,extra)=>store(w,{type,place,who,text,...extra},sink)
@@ -190,6 +198,7 @@ function cycle(w,t,sink){
   const date=split(t)
   for(const p of P)if(p.dob[1]===date[1]&&p.dob[2]===date[2])record('生日',p.home,[p.id],p.name+' 今天满 '+age(p,t)+' 岁了。')
  }
+ if(!legacy&&t>=Life.start)Life.step(w,t,sink,trace)
  if([430,730,1120].includes(m)){
   const need=[33,57,3]
   w.stock=w.stock.map((v,i)=>Math.max(0,v-need[i]))
@@ -205,6 +214,8 @@ function cycle(w,t,sink){
  if(Math.abs(Math.sin((t-epoch+124)*2*Math.PI/745.2))<.00422){
   record('潮汐','port',[],tide(t).level>2?'潮水抵达高位，浪花漫过最下层的系缆石。':'潮水退到最低处，一片黑亮的礁石露了出来。')
  }
+ if(!legacy&&t>=Life.start)return Life.scene(w,t,record)
+ // V0.1 仅用于回放切换时刻之前的历史。
  // 每 5 分钟选出一件可归档的小事，具体发生在该时间窗中的哪一分钟由世界种子决定。
  const block=Math.floor(t/5)
  if(t%5!==Math.floor(rand(block,100)*5))return
@@ -249,16 +260,34 @@ function cycle(w,t,sink){
   record(a.kind==='work'?'当值':'日常',loc,[p.id],p.name+action+'。',{thought:pick([...impulses,'歇下来的时候，想去'+p.hobby+'。','明天路过'+S[P[p.friend].home].name+'，记得去看看'+P[p.friend].name+'。','不知道家里的'+F[p.family].item+'还放在老位置吗？'],t,p.id)})
  }
 }
-function run(w,to,sink){
- for(let t=w.t+1;t<=to;t++)cycle(w,t,sink)
+const Life=(typeof module!=='undefined'?require('./life.js'):root.createLife)({
+ P,F,S,DAY,rand,pick,clamp,sky,age,plan,status,travel,relation,pairKey,projects,tell,store,solo
+})
+function compatible(w){
+ return w&&Number.isSafeInteger(w.t)&&w.t>=epoch-1&&
+  (w.version===2&&w.t<Life.start||w.version===3&&w.t>=Life.start&&w.changedAt===Life.start&&w.life?.length===P.length)
+}
+function run(w,to,sink,trace){
+ if(!compatible(w))throw Error('不兼容的存档，已停止续写。')
+ for(let t=w.t+1;t<=to;t++)cycle(w,t,sink,trace)
  return w
 }
 // 只给将来的决策层传递个人已知信息。没有观察者、屏幕状态、其他人的记忆或完整岛志。
 function perception(w,id){
- const p=P[id],at=status(p,w.t),seen=at.kind==='walk'?[]:P.filter(q=>{const a=status(q,w.t);return q.id!==id&&a.kind!=='walk'&&a.place===at.place}).map(q=>q.name)
- return {name:p.name,role:p.job,traits:[...p.traits],stories:Object.keys(w.lore[id]).map(k=>F[k].history),activity:at.act,nearby:seen,memories:w.notes[id].slice(0,6).map(e=>({text:e.text,conversation:e.dialog?.slice(),t:e.t}))}
+ const p=P[id],at=status(p,w.t,w),seen=at.kind==='walk'?[]:P.filter(q=>{const a=status(q,w.t,w);return q.id!==id&&a.kind!=='walk'&&a.place===at.place}).map(q=>q.name)
+ const l=w.life?.[id]
+ const mind=l?{mood:Life.mood(l),wish:l.goal.title,next:l.goal.steps[Life.stage(l.goal)],concern:Life.concern(p,l)}:{}
+ return {...mind,name:p.name,role:p.job,traits:[...p.traits],stories:Object.keys(w.lore[id]).map(k=>F[k].history),activity:at.act,nearby:seen,memories:w.notes[id].slice(0,6).map(e=>({text:e.text,conversation:e.dialog?.slice(),t:e.t}))}
 }
-const api={DAY,epoch,launch,minute,time,stamp,age,rand,tide,sky,plan,status,projects,relation,empty,run,perception}
-if(typeof module!=='undefined')module.exports=api
+const api={Life,compatible,itinerary,DAY,epoch,launch,minute,time,stamp,age,rand,tide,sky,plan,status,projects,relation,empty,run,perception}
+if(typeof module!=='undefined'){
+ // 只供离线对照实验，从头新建一座使用原规则的岛。
+ api.control=(to,sink)=>{
+  const w=empty()
+  for(let t=epoch;t<=to;t++)cycle(w,t,sink,null,true)
+  return w
+ }
+ module.exports=api
+}
 else root.Isle=api
 })(globalThis)

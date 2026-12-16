@@ -213,3 +213,27 @@ option{background:#122336}
 .digest .link{font-size:12px;flex-wrap:wrap;justify-content:flex-start}
 @media (min-width:761px) and (max-aspect-ratio:1/1){main{grid-template-rows:min(49dvh,70vw) minmax(0,1fr)}}
 @media (max-height:480px) and (max-width:760px) and (min-width:550px){main{grid-template-rows:100%;grid-template-columns:minmax(0,1fr) 265px}.population{gap:2px}.population .link,.population span{font-size:11px}.pad{padding-inline:12px}.mapTools{flex-direction:column}.mapTools div{flex-direction:column}#pins .mapTag svg{display:none}}
+
+/* 心事与行动记录 */
+.glimpse{width:100%;border-top:1px solid var(--line);margin-top:12px;padding-top:11px;text-align:left;font-size:12px;color:var(--aqua);gap:5px}
+.glimpse span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.glimpse b{white-space:nowrap;font-weight:500;color:var(--gold)}
+.glimpse:hover,.choice:hover{color:var(--gold)}
+.inner{border-radius:14px;background:radial-gradient(ellipse at 0 0,#214351,transparent 85%),#192d3d;padding:16px}
+.inner p{font:16px/1.75 var(--serif);margin-top:8px}
+.care{border-top:1px solid var(--line);padding-top:11px;color:#c4d2db;font-size:13px;line-height:1.8}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin:14px 0 17px;color:#c4d3dc;font-size:12px}
+.gauges span{display:flex;justify-content:space-between;margin-bottom:5px}
+.gauges b,.week b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:500}
+.need i{background:#e9b281}
+.phase{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:8px}
+.phase i{display:grid;place-items:center;width:18px;height:18px;border:1px solid;border-radius:50%;font:11px sans-serif}
+.present{color:var(--gold)}.done{color:var(--aqua)}
+.wish small{display:block;margin-top:9px}
+.choice{width:100%;padding:11px 0;border-bottom:1px solid var(--line);gap:10px;text-align:left}
+.choice span{flex:1}.choice small{display:block;margin-bottom:3px}.choice svg{color:var(--dim)}
+.story .choice:last-child{border-bottom:0;padding-bottom:0}.story .choice small{margin:2px 0 0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:9px}
+.week div{display:grid;justify-items:center;gap:5px;padding:8px 0;background:var(--hover);border-radius:8px;color:#abbfce;font-size:11px}
+.week b{font-size:15px}.week i{background:#ffffff28;width:5px;height:5px;border-radius:50%}
+.week .tended i{background:var(--gold)}

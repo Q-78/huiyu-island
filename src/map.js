@@ -79,7 +79,7 @@ function makeMap({select}){
   }
   placeLabels()
  }
- const point=()=>focus?.type==='person'?where(people[focus.id],E.status(people[focus.id],E.minute(Date.now())+(Date.now()%60000)/60000)):[sites[focus.id].x,sites[focus.id].y]
+ const point=()=>focus?.type==='person'?where(people[focus.id],E.status(people[focus.id],w.t+(Date.now()%60000)/60000,w)):[sites[focus.id].x,sites[focus.id].y]
  function placeLabels(){
   const used=[]
   for(const item of [...tagList].sort((a,b)=>Number(b.spot)-Number(a.spot))){
@@ -108,7 +108,7 @@ function makeMap({select}){
   const weather=E.sky(t)
   wet=weather.wet
   map.style.filter='brightness('+(wet?.84:weather.type===2?.93:1)+')'
-  peopleOn=people.map(p=>({p,a:E.status(p,t)})).filter(o=>o.a.kind!=='sleep'&&!['home','meal'].includes(o.a.kind))
+  peopleOn=people.map(p=>({p,a:E.status(p,t,w)})).filter(o=>o.a.kind!=='sleep'&&!['home','meal'].includes(o.a.kind))
   if(center){track=!!focus;if(focus)zoom(1.85,null,null,point());else zoom(1)}
   labels();adjust()
  }
@@ -147,11 +147,11 @@ function makeMap({select}){
     ctx.strokeStyle='#fffdf4';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(a-9,b+h);ctx.quadraticCurveTo(a-4,b-4,a,b+1);ctx.quadraticCurveTo(a+4,b-4,a+9,b+h);ctx.stroke()
   }
   ctx.restore();pts=[]
-  const virtual=E.minute()+(Date.now()%60000)/60000
+  const virtual=w.t+(Date.now()%60000)/60000
   for(const {p,a} of peopleOn){
     const walking=a.kind==='walk',selected=focus?.type==='person'&&focus.id===p.id
     if(z<1.31&&!walking&&!selected)continue
-    const [u,v]=xy(...where(p,walking?E.status(p,virtual):a))
+    const [u,v]=xy(...where(p,walking?E.status(p,virtual,w):a))
     if(u<0||u>W||v<0||v>H)continue
     const r=selected?5:z>2?4.3:3.2
     ctx.fillStyle='#102538';ctx.beginPath();ctx.arc(u,v,r+1.6,0,Math.PI*2);ctx.fill()
