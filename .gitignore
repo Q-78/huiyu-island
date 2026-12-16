@@ -1,0 +1,14 @@
+# Local simulation history, process IDs and service logs
+/data/
+*.sqlite
+*.sqlite-*
+*.log
+*.pid
+
+# Local settings and exports
+.DS_Store
+.env
+.env.*
+node_modules/
+洄屿-*.json
+*.zip

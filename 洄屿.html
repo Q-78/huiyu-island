@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1d2b">
+<title>洄屿 · 岛屿观察志</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link href="src/style.css" rel="stylesheet">
+</head>
+<body>
+<header id="mast">
+ <div id="brand"><img src="assets/mark.svg" alt=""><h1>洄屿</h1><span>岛屿观察志</span></div>
+ <div class="skybox"><span id="climate"></span><i></i><span id="today"></span><strong id="clock">00:00<small>:00</small></strong><span id="live" title="与东八区时间同步"><b class="led"></b>实时</span></div>
+ <div class="tools"><button id="sound" class="circle" aria-label="开启海浪声" title="开启海浪声"></button><button id="expand" class="circle" aria-label="全屏" title="全屏"></button><button id="guide" class="circle" aria-label="观察说明" title="观察说明"></button></div>
+</header>
+<main>
+ <section id="scene" aria-label="洄屿互动地图">
+  <div id="seabed"></div>
+  <div id="map">
+   <img id="dusk" src="assets/dusk.png" draggable="false" alt="洄屿夜景">
+   <img id="day" src="assets/day.png" draggable="false" alt="洄屿日景">
+  </div>
+  <canvas id="motion" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div id="pins"></div>
+  <div class="rosette" aria-hidden="true"><span>N</span><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none"/><path d="M30 1L35 25 59 30 35 35 30 59 25 35 1 30 25 25Z" fill="none"/><path d="M30 2V30L25 25ZM30 30L59 30 35 35ZM30 30V59L35 35ZM30 30H1L25 25Z" fill="currentColor"/><path d="M12 12L17 17M43 43L48 48M12 48L17 43M43 17L48 12"/></svg></div>
+  <div class="mapTools">
+   <button id="tags" title="切换地名" aria-label="切换地名"></button>
+   <button id="home" title="回到全岛" aria-label="回到全岛"></button>
+   <div><button id="plus" aria-label="放大" title="放大"></button><button id="minus" aria-label="缩小" title="缩小"></button></div>
+  </div>
+  <div id="tides"></div>
+  <button id="follow" hidden></button>
+ </section>
+ <aside id="panel">
+  <nav id="tabs"></nav>
+  <div id="reader"></div>
+ </aside>
+</main>
+<dialog id="dialog"><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="src/people.js"></script>
+<script src="src/world.js"></script>
+<script src="src/icons.js"></script>
+<script src="src/map.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
