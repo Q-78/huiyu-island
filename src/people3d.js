@@ -10,7 +10,7 @@ function makeResidents(scene){
   m.names=[];layers.push(m);scene.add(m);return m
  }
  const blocks=layer(new T.BoxGeometry(),2400)
- const balls=layer(new T.SphereGeometry(1,9,7),1700)
+ const balls=layer(new T.SphereGeometry(1,9,7),2100)
  const cones=layer(new T.CylinderGeometry(.72,1,1,9),800)
  const hat=layer(new T.CylinderGeometry(.1,1,1,12),100)
  const shadow=layer(new T.CircleGeometry(1,16),100,new T.MeshBasicMaterial({transparent:true,opacity:.26,depthWrite:false}))
@@ -79,7 +79,8 @@ function makeResidents(scene){
    if(v.indoor&&opened!==a.place)continue
    const sleep=a.kind==='sleep',walk=a.kind==='walk',busy=a.kind==='work'
    const close=zoom>3.1||p.id===focus
-   const writing=/画|记|抄|写|描|誊/.test(a.act),handwork=busy||writing
+   const writing=/画|记|抄|写|描|誊|读|核对/.test(a.act)
+   const handwork=!walk&&!sleep&&(busy||writing),blink=(seconds+R(p.id,12)*6)%5.3<.13
    const clock=seconds*(walk?4:handwork?2.7:1.55)+current*3.7
    const stride=walk?Math.sin(clock)*.48:0,breath=Math.sin(clock)*.08
    root.scale.setScalar(body)
@@ -120,7 +121,7 @@ function makeResidents(scene){
    }
    if(close){
     for(const s of [-1,1]){
-     put(balls,s*.83,10.82+breath,2.11,.18,sleep?.08:.29,.145,'#352620')
+     put(balls,s*.83,10.82+breath,2.11,.18,sleep||blink?.065:.29,.145,'#352620')
      put(balls,s*1.34,10.25+breath,1.8,.28,.15,.14,'#c97855')
      put(balls,s*2.14,10.57+breath,0,.31,.5,.28,skin)
     }
@@ -128,7 +129,11 @@ function makeResidents(scene){
     put(blocks,.16,7.92+breath,1.39,.36,2.46,.18,'#ffebbe',0,0,-.69)
     put(blocks,.86,8.39+breath,1.3,.33,1.6,.19,'#ffebbe',0,0,.66)
     if(handwork){
-     put(blocks,0,6.23+breath,3.03,4.33,.33,2.83,'#905432',.22)
+     if(!writing&&['farm','port','clinic'].includes(a.place)){
+      put(cones,0,6.32+breath,3.42,2.21,1.85,1.58,'#a9592a',Math.PI)
+      put(cones,0,7.28+breath,3.42,2.32,.26,1.64,'#f9bd6a',Math.PI)
+      for(const s of [-1,0,1])put(balls,s*1.1,7.39+breath,3.38,.69,.48,.82,a.place==='port'?'#698e9b':s?'#7bad46':'#e69a36')
+     }else put(blocks,0,6.23+breath,3.03,4.33,.33,2.83,'#905432',.22)
      if(writing){
       put(blocks,0,6.49+breath,3.03,3.76,.18,2.46,'#fff0bb',.22)
       put(blocks,1.37,6.95+breath,3.02,.16,1.72,.16,'#542f22',.18,.05,-.52)

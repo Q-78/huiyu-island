@@ -254,3 +254,68 @@ option{background:#122336}
  .model .mapTools{gap:3px}.model .mapTools button{width:30px;height:31px}
  .model #tides{padding:5px 7px}
 }
+
+/* 街景与跟随的操作界面。地图保留独立的导航比例。 */
+#scene[data-camera] #compass,#scene[data-camera] #modeHint,#scene[data-camera=map] #orbit{display:none}
+.gameHud{position:absolute;inset:0;pointer-events:none;font-size:13px;--mist:#0c2134da;--rim:#e2f2ff44;--edge:20px}
+.gameHud button{pointer-events:auto;touch-action:none}
+.gameHud :is(#radar,#cinema,.perspectives,#stick){position:absolute;backdrop-filter:blur(12px);border:1px solid var(--rim);box-shadow:0 4px 17px #06162530;background:var(--mist)}
+#radar{left:var(--edge);top:var(--edge);width:110px;height:110px;border-radius:50%;padding:4px}
+#radar canvas{border-radius:50%;width:100%;height:100%}
+#vicinity{position:absolute;bottom:-12px;color:#ffe4ab;background:#102537ed;border:1px solid #ffe8b952;border-radius:18px;padding:3px 13px;white-space:nowrap;font-size:12px}
+.perspectives{display:flex;align-items:center;gap:3px;top:var(--edge);left:50%;translate:-50% 0;padding:4px;border-radius:28px}
+.perspectives button{font-size:13px;padding:7px 15px;white-space:nowrap;border-radius:24px;color:#e7eff6}
+.perspectives button:hover,#cinema:hover{background:#e4f4f71f}
+.perspectives button[aria-pressed=true]{background:linear-gradient(#ffe3ab,#eec882);color:#1e2b36;font-weight:600}
+#cinema{top:var(--edge);right:var(--edge);width:38px;height:38px}
+#scene[data-camera] .viewSwitch:has(#dimension){top:20px;right:65px}
+#scene[data-camera]:has(.gameHud) #dimension{font-size:12px;background:none;padding:5px 10px}
+#scene[data-camera]:has(.gameHud) #dimension:hover{color:#ffebc3}
+#instructions{position:absolute;bottom:24px;left:50%;translate:-50% 0;white-space:nowrap;padding:9px 17px;border-radius:24px;border:1px solid #ffffff24;background:#091c2bba;color:#e4eced;backdrop-filter:blur(10px);font-size:12px;letter-spacing:.05em}
+#scene:has(#follow:not([hidden])) #instructions{display:none}
+#scene[data-camera] #follow{max-width:42%;white-space:nowrap;overflow:hidden}
+#walkMark{position:absolute;border:2px solid #ffe39e;box-shadow:0 0 0 1px #44312150;border-radius:50%;margin:-10px -14px;width:28px;height:20px;opacity:0}
+#stick{display:none;border-radius:50%;width:96px;height:96px;bottom:var(--edge);left:var(--edge);background:#0e283969}
+#stick b,#stick i{position:absolute;border-radius:50%}
+#stick b{width:41%;height:41%;background:#e8f1f2ab;box-shadow:0 2px 8px #0005;border:1px solid #fffa}
+#stick i{inset:14%;border:1px dashed #ffffff6e}
+#stick:active{transform:none}
+.immersed #panel,.immersed #mast{display:none}
+.immersed main{height:100dvh;display:block}
+.immersed #scene{width:100%;height:100%}
+.immersed .gameHud{--edge:max(19px,env(safe-area-inset-top))}
+#scene[data-camera] .mapTools{gap:7px}
+#scene[data-camera] #orbit[aria-pressed=true]{background:#0b2133d4;color:var(--gold)}
+@media(max-width:1100px){.perspectives button{padding:7px 10px}#scene[data-camera] #instructions{font-size:11px;padding:8px 10px}#scene[data-camera] #tides>svg{display:none}}
+@media(max-width:940px),(max-aspect-ratio:1/1){.gameHud{--edge:12px}.perspectives button{padding:6px 11px}.perspectives button svg{display:none}#scene[data-camera] .viewSwitch:has(#dimension){top:12px;right:56px}#radar{width:84px;height:84px}#instructions{display:none}}
+@media(pointer:coarse),(max-width:760px){
+ #scene[data-camera] #stick{display:flex}
+ #scene[data-camera]:has(.gameHud) #tides{display:none}
+ #scene[data-camera] #follow{left:50%;translate:-50% 0;bottom:13px;max-width:39%;height:36px;padding:5px 10px;font-size:12px}
+ #scene[data-camera] .mapTools{display:grid;gap:5px}
+ #scene[data-camera] .mapTools div{flex-direction:column}
+ #scene[data-camera] #minus{border-left:0;border-top:1px solid #fff2}
+ #scene[data-camera] .mapTools button{height:34px;width:35px}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ main:has(#scene.model){grid-template-rows:min(56dvh,124vw) minmax(0,1fr)}
+ .gameHud{--edge:11px}.perspectives{padding:3px;gap:0}.perspectives button{padding:6px 9px;font-size:12px}
+ #radar{width:72px;height:72px;padding:2px}#vicinity{font-size:10px;padding:2px 7px}
+ #cinema{width:34px;height:34px}
+ #scene[data-camera] .viewSwitch:has(#dimension){top:51px;right:11px;padding:2px}
+ #scene[data-camera]:has(.gameHud) #dimension{font-size:10px;padding:3px 7px}
+ #stick{width:87px;height:87px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ main:has(#scene.model){grid-template-rows:100%;grid-template-columns:minmax(0,1fr) 265px}
+ #scene[data-camera] .mapTools{display:flex;gap:4px}
+ #scene[data-camera] .mapTools div{flex-direction:row}
+ #scene[data-camera] #follow{bottom:59px}
+ #scene[data-camera] #instructions{display:none}
+}
+@media(max-width:360px){#radar{width:56px;height:56px}.perspectives button{padding:6px 7px}}
+#travel{display:none;position:absolute;top:calc(var(--edge) + 51px);left:50%;translate:-50% 0;pointer-events:auto;background-color:#102638e8;color:#ffe4ae;border-color:var(--rim);width:112px;padding:7px 24px 7px 13px}
+#scene[data-camera=map] #travel{display:block}
+#scene[data-camera=map] #follow{display:none}
+#scene[data-camera=map] .gameHud #stick{display:none}
+@media(max-width:760px){#travel{top:calc(var(--edge) + 42px);padding-block:6px}}

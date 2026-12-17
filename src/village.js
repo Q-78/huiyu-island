@@ -12,7 +12,7 @@ function buildVillage(scene){
  }
  const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
  const glow=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
- const parts=[],lights=[],buildings={},boats=[]
+ const parts=[],lights=[],buildings={},boats=[],trees=[],lamps=[]
  let batch=parts,base=new T.Matrix4(),mat4=new T.Matrix4(),rot=new T.Quaternion()
  const xyz=new T.Vector3(),unit=vec(0,1,0)
  function group(x,y,z,angle,fn){
@@ -108,8 +108,11 @@ function buildVillage(scene){
    bush(x,ground(x,z)+1.26,z,1+R(k,12)*1.7,.3,1+R(k,14),'#d6b77d')
   }
  }
+ const forest=[]
+ batch=forest
  function tree(x,z,h,i){
   const y=ground(x,z),pine=R(i,61)<.38
+  trees.push({x,z,y,h,r:h*(pine?.27:.38),first:forest.length})
   cylinder(x,y+h*.23-2,z,h*.064,h*.52+4,bark,.73,6)
   if(pine){
    const greens=['#165d51','#247854','#368855','#4c985a']
@@ -129,6 +132,37 @@ function buildVillage(scene){
   if(e>76&&z>200&&x<1190&&R(i,63)<.58)continue
   tree(x,z,15+R(i,81)*33,i)
  }
+ // 树木保持静态合批。镜头切入树冠或树挡在镜头与主体之间时，只隐藏对应的三角形。
+ let offset=0
+ for(let j=0;j<trees.length;j++){
+  const tree=trees[j],stop=trees[j+1]?.first??forest.length
+  tree.start=offset
+  for(let i=tree.first;i<stop;i++){
+   const g=forest[i][0]
+   offset+=g.index?.count??g.attributes.position.count
+  }
+  tree.end=offset;tree.hidden=false
+ }
+ const forestIndex=merge(forest).geometry.index
+ const original=forestIndex.array.slice()
+ function sight(eye,target){
+  const dx=target?target.x-eye.x:0,dz=target?target.z-eye.z:0
+  const len=Math.max(1,dx*dx+dz*dz)
+  let changed=false
+  for(const tree of trees){
+   const u=tree.x-eye.x,v=tree.z-eye.z
+   const t=Math.min(1,Math.max(0,(u*dx+v*dz)/len))
+   const y=target?mix(eye.y,target.y,t):eye.y
+   const r=tree.r+(target?5:1)+(tree.hidden?1:0)
+   const hide=y<tree.y+tree.h*1.2&&y>tree.y-7&&(u-t*dx)**2+(v-t*dz)**2<r*r
+   if(hide===tree.hidden)continue
+   tree.hidden=hide;changed=true
+   if(hide)forestIndex.array.fill(0,tree.start,tree.end)
+   else forestIndex.array.set(original.subarray(tree.start,tree.end),tree.start)
+  }
+  if(changed)forestIndex.needsUpdate=true
+ }
+ batch=parts
  for(let i=0;i<850;i++){
   const a=R(i,6)*tau
   let u=760,v=427
@@ -350,6 +384,24 @@ function buildVillage(scene){
   facet([[0,36,2],[0,11,2],[2,12,15]],'#ffe4aa')
   merge(hull,mat,owner);boats.push(owner);batch=parts
  }
+ // 沿街的木灯和通往栈桥的引灯为夜间步行提供参照。
+ function lamp(x,z,y){
+  cylinder(x,y+8,z,.68,17,beam,.78,7)
+  cylinder(x,y+1.25,z,1.51,2.5,'#6f7064',.89,7)
+  cylinder(x,y+16,z,1.8,.65,beam,1,8)
+  shine(()=>cylinder(x,y+18,z,1.47,3.8,'#ffb959',1,8))
+  for(const sign of [-1,1])box(x+sign*1.39,y+18,z,.17,3.9,.22,red)
+  cylinder(x,y+20.5,z,2.34,1.74,'#4d4750',.23,8)
+  lamps.push([x,y+18,z])
+ }
+ for(let i=0;i<edges.length;i+=2){
+  const [[x,z],[a,b]]=edges[i],d=Math.hypot(a-x,b-z)
+  if(d<54)continue
+  const px=(x+a)/2+(b-z)/d*9,pz=(z+b)/2-(a-x)/d*9
+  if(pathDist(px,pz)<7||!Land.clear([px-1,pz-1],[px+1,pz+1]))continue
+  lamp(px,pz,ground(px,pz))
+ }
+ for(const z of [737,798])for(const x of [756,776])lamp(x,z,10)
  merge(parts);merge(lights,glow)
- return {buildings,boats,glow}
+ return {buildings,boats,glow,trees,lamps,terrain,sight}
 }

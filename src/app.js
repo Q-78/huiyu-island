@@ -34,7 +34,7 @@ const bar=(v,max)=>'<div class="line"><i style="width:'+Math.min(100,v/max*100)+
 const chips=(list,key,active)=>'<div class="chips">'+list.map(x=>btn(key,x,x,x===active?'sel':'')).join('')+'</div>'
 const top=()=>stack.at(-1)
 const detail=()=>['site','person'].includes(top()?.type)?top():null
-const mapView=makeMap({select:(type,id)=>visit(type,id)})
+const mapView=makeMap({select:(type,id)=>visit(type,id),featured:()=>featured,notify:note})
 function visit(type,id,initial='life'){
  if(top()?.id===id&&top()?.type===type){
   if(initial==='心事'){top().sub=sub=initial;render()}else mapView.locate()
@@ -258,7 +258,7 @@ function seeEvent(id){
  (e.trail?'<h3>传讲路径</h3>'+trail(e.trail.chain):'')+'<div class="jump">'+e.who.map(p=>btn('person',p,P[p].name+arrow,'link')).join('')+btn('site',e.place,icon('pin',15)+S[e.place].name,'link')+'</div>')
 }
 function guide(){
- modal('<div class="eyebrow">'+icon('eye')+'观察说明</div><h2>洄屿 · 一座与世隔绝的岛</h2><p>二十户人家，三代同岛。你可以听见他们说了什么，但他们无法感知你的注视。</p><h3>看见一个人</h3><p>轻点地名、屋舍或岛民姓名。立体视图可用滚轮或双指缩放，拖动平移。点环形箭头后拖动可旋转和俯仰，也可直接右键拖动。点岛民或打开档案就能跟随。右上角可切换为画卷视图。点击星标可关注，见闻里可以只看关注的人。</p><h3>时间与记录</h3><p>时间与北京时间同步，无法快进。潮汐、天气和生活由本地规则模拟。岛志会选记当日的见闻，深夜的记录较少。2026 年 12 月 15 日和 16 日为开场推演。更早的历史为虚构口述。</p><h3>心事 · V0.2</h3><p>点「心事」可以看见此人的感受、牵挂和心愿。点开一条选择，可查看做决定时的状态和另一个备选行动。睡眠、正餐及值守地点仍按作息安排。新规则从北京时间 '+cnDate(Life.start)+' '+E.time(Life.start)+' 起生效，早先的经历原样保留。</p><p>没有连接 AI。对话、感想和追问来自预写素材，事件由情境选择。'+(connected?'本机服务已连接，浏览器关闭后仍可写入岛志。':'独立页面按固定种子和当前时间重建岛况。关闭后，下次会补算这段时间。')+'</p>')
+ modal('<div class="eyebrow">'+icon('eye')+'观察说明</div><h2>洄屿 · 一座与世隔绝的岛</h2><p>二十户人家，三代同岛。你可以听见他们说了什么，但他们无法感知你的注视。</p><h3>看见一个人</h3><p>轻点地名、屋舍或岛民姓名。漫游时拖动画面环顾，用 WASD 或方向键移动，按住 Shift 加快。手机用左下摇杆移动。滚轮或双指缩放。点岛民跟随，拖动绕他转，移动即可离开。M 查看全岛，F 跟随，H 收起或展开面板。双击地面走近，点小地图展开全岛。R 回到码头，右上角可切换到画卷。点击星标可关注，见闻里可以只看关注的人。</p><h3>时间与记录</h3><p>时间与北京时间同步，无法快进。潮汐、天气和生活由本地规则模拟。岛志会选记当日的见闻，深夜的记录较少。2026 年 12 月 15 日和 16 日为开场推演。更早的历史为虚构口述。</p><h3>心事 · V0.2</h3><p>点「心事」可以看见此人的感受、牵挂和心愿。点开一条选择，可查看做决定时的状态和另一个备选行动。睡眠、正餐及值守地点仍按作息安排。新规则从北京时间 '+cnDate(Life.start)+' '+E.time(Life.start)+' 起生效，早先的经历原样保留。</p><p>没有连接 AI。对话、感想和追问来自预写素材，事件由情境选择。'+(connected?'本机服务已连接，浏览器关闭后仍可写入岛志。':'独立页面按固定种子和当前时间重建岛况。关闭后，下次会补算这段时间。')+'</p>')
 }
 function render(keep=false,center=false){
  if(!w)return
