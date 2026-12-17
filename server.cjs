@@ -6,7 +6,7 @@ const {createReadStream,existsSync,mkdirSync,writeFileSync,readFileSync,unlinkSy
 const path=require('node:path')
 const E=require('./src/world.js')
 const port=41726,host='127.0.0.1',dir=path.resolve(__dirname,'data')
-const files=['洄屿.html','src/app.js','src/life.js','src/world.js','src/people.js','src/map.js','src/icons.js','src/style.css','assets/mark.svg','assets/day.png','assets/dusk.png',...[0,1,2,3].map(n=>'assets/'+n+'.png')]
+const files=['洄屿.html','vendor/three.min.js','src/land.js','src/village.js','src/people3d.js','src/model.js','src/app.js','src/life.js','src/world.js','src/people.js','src/map.js','src/icons.js','src/style.css','assets/mark.svg','assets/day.png','assets/dusk.png',...[0,1,2,3].map(n=>'assets/'+n+'.png')]
 const types={'.html':'text/html; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'}
 let w,db,state,insert,interval,encoded,archived,shutting=false
 function advance(){

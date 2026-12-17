@@ -237,3 +237,20 @@ option{background:#122336}
 .week div{display:grid;justify-items:center;gap:5px;padding:8px 0;background:var(--hover);border-radius:8px;color:#abbfce;font-size:11px}
 .week b{font-size:15px}.week i{background:#ffffff28;width:5px;height:5px;border-radius:50%}
 .week .tended i{background:var(--gold)}
+
+/* 立体观察视图 */
+#model{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.model :is(#map,#seabed,#motion,.shade),#scene:not(.model) :is(#modeHint,#orbit){display:none}
+.viewSwitch{position:absolute;top:22px;right:23px;display:flex;align-items:center;padding:4px;border-radius:22px;border:1px solid #e5f8ff40;background:#081f30df;box-shadow:0 3px 11px #00162329;color:#d5e4e8;font-size:12px}
+#dimension{border-radius:20px;padding:6px 11px;color:var(--gold);background:#ffffff12}
+#dimension:hover,#orbit[aria-pressed=true]{background:#f5d394;color:#1c3344}
+#modeHint{padding:0 11px}
+.model #pins .mapTag{font-size:12px;background:#102533db;height:29px;border-color:#e2f4ff51}
+.model #pins .mapTag.active{background:var(--gold)}
+@media(max-width:760px){
+ .viewSwitch{top:9px;right:10px;font-size:11px;padding:3px}
+ #dimension{padding:4px 8px}#modeHint{padding:0 8px}
+ .model #pins .mapTag{font-size:10px;height:21px;padding:0 6px}
+ .model .mapTools{gap:3px}.model .mapTools button{width:30px;height:31px}
+ .model #tides{padding:5px 7px}
+}

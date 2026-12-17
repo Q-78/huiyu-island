@@ -18,14 +18,16 @@
  <section id="scene" aria-label="洄屿互动地图">
   <div id="seabed"></div>
   <div id="map">
-   <img id="dusk" src="assets/dusk.png" draggable="false" alt="洄屿夜景">
-   <img id="day" src="assets/day.png" draggable="false" alt="洄屿日景">
+   <img id="dusk" data-source="assets/dusk.png" draggable="false" alt="洄屿夜景">
+   <img id="day" data-source="assets/day.png" draggable="false" alt="洄屿日景">
   </div>
   <canvas id="motion" aria-hidden="true"></canvas>
   <div class="shade"></div>
   <div id="pins"></div>
-  <div class="rosette" aria-hidden="true"><span>N</span><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none"/><path d="M30 1L35 25 59 30 35 35 30 59 25 35 1 30 25 25Z" fill="none"/><path d="M30 2V30L25 25ZM30 30L59 30 35 35ZM30 30V59L35 35ZM30 30H1L25 25Z" fill="currentColor"/><path d="M12 12L17 17M43 43L48 48M12 48L17 43M43 17L48 12"/></svg></div>
+  <div class="rosette" id="compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none"/><path d="M30 1L35 25 59 30 35 35 30 59 25 35 1 30 25 25Z" fill="none"/><path d="M30 2V30L25 25ZM30 30L59 30 35 35ZM30 30V59L35 35ZM30 30H1L25 25Z" fill="currentColor"/><path d="M12 12L17 17M43 43L48 48M12 48L17 43M43 17L48 12"/></svg></div>
+  <div class="viewSwitch"><span id="modeHint">拖动平移</span><button id="dimension" title="切换观察视图">看画卷</button></div>
   <div class="mapTools">
+   <button id="orbit" aria-label="切换旋转与平移" aria-pressed="false" title="拖动平移 · 点此改为旋转"></button>
    <button id="tags" title="切换地名" aria-label="切换地名"></button>
    <button id="home" title="回到全岛" aria-label="回到全岛"></button>
    <div><button id="plus" aria-label="放大" title="放大"></button><button id="minus" aria-label="缩小" title="缩小"></button></div>
@@ -45,6 +47,11 @@
 <script src="src/world.js"></script>
 <script src="src/icons.js"></script>
 <script src="src/map.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="src/land.js"></script>
+<script src="src/village.js"></script>
+<script src="src/people3d.js"></script>
+<script src="src/model.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>

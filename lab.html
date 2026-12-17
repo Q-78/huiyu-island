@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; connect-src 'none'">
+<title>洄屿 · 雨中的百工坊</title>
+<link rel="stylesheet" href="../src/style.css">
+<style>
+#mast h1{font-size:22px;color:var(--gold)}
+#mast small{color:var(--aqua)}
+#panel{overflow:auto;display:block;padding:22px}
+#panel h2{font-size:22px;margin:12px 0}
+#panel p{line-height:1.8;color:#cfdae3;margin:10px 0}
+#step{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}
+#step button{padding:9px 6px;background:#21394b;border-radius:9px;font-size:13px}
+#step [aria-pressed=true]{color:#192f40;background:#f5d394}
+#detail{margin:18px 0;padding:17px;border-radius:13px;background:#1c3545}
+#detail h3{font-size:18px;color:var(--gold)}
+#detail p{font-family:var(--serif);font-size:16px}
+#detail div{line-height:1.8;color:var(--aqua);font-size:13px}
+#back{position:absolute;left:16px;bottom:19px;background:#092133da;padding:9px 13px;border-radius:20px;color:var(--gold)}
+@media(max-width:760px){#panel{padding:12px 15px}#mast h1{font-size:16px}#mast small{font-size:11px}#detail{margin:12px 0}#step{grid-template-columns:repeat(4,1fr)}#back{font-size:12px;bottom:10px}}
+</style>
+</head>
+<body>
+<header id="mast"><h1>洄屿 · 世界试验室</h1><small id="source"></small></header>
+<main>
+<section id="scene">
+ <div id="pins"></div>
+ <div class="rosette" id="compass">N<br>↑</div>
+ <div class="viewSwitch"><span id="modeHint">拖动平移</span><button id="reset">回工坊</button></div>
+ <div class="mapTools">
+  <button id="orbit" aria-pressed="false" aria-label="旋转与平移"></button>
+  <button id="tags" aria-label="地名"></button><button id="home" aria-label="全岛"></button>
+  <div><button id="plus" aria-label="放大"></button><button id="minus" aria-label="缩小"></button></div>
+ </div>
+ <button id="back">定位竹匠</button>
+</section>
+<aside id="panel">
+ <small id="date"></small><h2>雨中的百工坊</h2>
+ <div id="step"><button>原来</button><button>环境</button><button>人心</button><button>试建</button></div>
+ <div id="detail"><h3 id="title"></h3><p id="message"></p><div id="cost"></div></div>
+ <p id="info"></p>
+ <small>独立推演，所有数字仅在这次试验中有效。试建展示方案的材料成本和预期效果。真实施工、参与者同意和后续生活尚未演算。</small>
+</aside>
+</main>
+<script src="../src/people.js"></script>
+<script src="../src/life.js"></script>
+<script src="../src/world.js"></script>
+<script src="../src/icons.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../src/land.js"></script>
+<script src="../src/village.js"></script>
+<script src="../src/people3d.js"></script>
+<script src="../src/model.js"></script>
+<script>
+const record=/*TRIAL_DATA*/null
+if(record){
+ const $=id=>document.getElementById(id),w=Isle.run(Isle.empty(),record.minute),p=IsleData.people[record.actor]
+ const [env,idea,design]=record.journal.map(x=>x.result),cost=record.wood,effect=record.effects
+ $('source').textContent=record.model+' · 不写入正式岛志'
+ $('date').textContent='模拟时间　'+Isle.stamp(w.t)+'　'+Isle.time(w.t)
+ const steps=[
+  ['工坊原貌',p.job+p.name+'正在'+Isle.status(p,w.t,w).act+'。院子里的东西还没有挪动。','小雨 · 公仓木料 '+cost.before+' 份'],
+  ['院中变化',env.description,'额外通行耗时估算 '+effect.detourMinutes+' 分钟'],
+  [p.name+'的打算',idea.thought+'“'+idea.words+'”',idea.plan],
+  [design.title,design.parts.length?'试建会用掉 '+cost.used+' 份木料，余下 '+cost.after+' 份。':'保留现状。没有消耗木料。','通行延迟 '+effect.remainingDelay+' 分钟 · 晾位 '+effect.dryingPlaces+' 个 · 座位 '+effect.seats+' 个'+(effect.covered?' · 可以避雨':'')]
+ ]
+ const T=THREE,weather=new T.Group(),built=new T.Group()
+ let shadow=()=>{}
+ const x=973+(env.side==='west'?-32:32),z=574,y=Land.ground(x,z)
+ function decorate(scene,update){
+  shadow=update
+  for(const group of [weather,built]){scene.add(group);group.position.set(x,y,z)}
+  function mesh(group,g,c,x,y,z){
+   const o=new T.Mesh(g,new T.MeshLambertMaterial({color:c}))
+   o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;group.add(o);return o
+  }
+  if(env.strength){
+   const area=mesh(weather,new T.SphereGeometry(1,28,9),env.condition==='mud'?'#92643e':'#4faab9',0,.75,0)
+   area.scale.set(env.condition==='runoff'?4:7+env.strength*2,1.55,8+env.strength*3)
+  }
+  const timber='#975129'
+  function box(x,y,z,w,h,d,color=timber){return mesh(built,new T.BoxGeometry(w,h,d),color,x,y,z)}
+  for(const k of design.parts){
+   if(k==='shelter'){
+    for(const s of [-1,1])for(const q of [-1,1])box(s*10,8,q*8,1.24,19,1.24)
+    for(let j=-8;j<=8;j++)box(j*1.53,17,0,1.5,1.24,22,j%2?'#a24625':'#c4652e').rotation.x=.18
+   }
+   if(k==='boardwalk')for(let j=-7;j<=7;j++)box(0,3,j*2.5,13,1.4,2.37,j%2?'#a66031':'#c3773c')
+   if(k==='rack'){
+    for(const s of [-1,1])box(s*8,6,-1,.92,13,1)
+    box(0,12,-1,18,.94,.94)
+    for(let j=0;j<6;j++)box(j*2.8-7,9,-1,2.6,6,.6,j>2?'#2976a2':'#e7b642')
+   }
+   if(k==='bench'){
+    for(const s of [-1,1])box(s*5,2.5,5,1.3,6,3)
+    box(0,5,5,16,1.5,4,'#cb7a44')
+   }
+  }
+ }
+ function stage(i){
+  Array.from($('step').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  $('title').textContent=steps[i][0];$('message').textContent=steps[i][1];$('cost').textContent=steps[i][2]
+  weather.visible=i>0;built.visible=i===3;shadow()
+ }
+ function select(type,id){
+  $('info').textContent=type==='person'?IsleData.people[id].name+' · '+Isle.status(IsleData.people[id],w.t,w).act:IsleData.sites[id].name+' · '+IsleData.sites[id].story
+  view.refresh(w,{type,id},true)
+ }
+ const view=makeModel({select,decorate,offset:env.side==='west'?-8:8})
+ Array.from($('step').children).forEach((b,i)=>b.onclick=()=>stage(i))
+ $('back').onclick=()=>select('person',record.actor)
+ $('reset').onclick=()=>select('site',record.site)
+ stage(3);$('reset').click()
+}
+</script>
+</body>
+</html>
